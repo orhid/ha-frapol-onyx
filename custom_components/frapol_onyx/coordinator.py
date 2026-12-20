@@ -9,7 +9,7 @@ from homeassistant.helpers.update_coordinator import (
 from pymodbus.exceptions import ModbusException
 
 from .const import DOMAIN
-from .definitions import POWER_REGISTER, SENSORS
+from .definitions import CONTROL_REGISTERS, POWER_REGISTER, SENSORS
 from .hub import FrapolHub
 
 _LOGGER = logging.getLogger(__name__)
@@ -36,7 +36,7 @@ class FrapolCoordinator(DataUpdateCoordinator):
         )
 
     async def _async_update_data(self) -> dict:
-        """Fetch data from the Frapol unit."""
+        """Fetch sensor and control register values."""
         data = {}
 
         try:
@@ -47,15 +47,15 @@ class FrapolCoordinator(DataUpdateCoordinator):
                     raw_value -= 65536
 
                 value = (raw_value * sensor.scale) + sensor.offset
+                data[sensor.key] = round(value, sensor.precision)
 
-                data[sensor.key] = round(
-                    value,
-                    sensor.precision,
-                )
-
-            # Power status
             data["power"] = (await self.hub.async_read_register(POWER_REGISTER)) == 1
 
+            registers = {}
+            for address in CONTROL_REGISTERS:
+                registers[address] = await self.hub.async_read_register(address)
+
+            data["registers"] = registers
             return data
 
         except (ModbusException, ConnectionError, OSError) as err:

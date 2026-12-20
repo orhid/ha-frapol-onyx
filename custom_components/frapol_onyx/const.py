@@ -13,7 +13,13 @@ CONF_TIMEOUT = "timeout"
 CONF_RETRIES = "retries"
 CONF_SCAN_INTERVAL = "scan_interval"
 
-PLATFORMS = ["sensor", "switch"]
+PLATFORMS = [
+    "sensor",
+    "switch",
+    "select",
+    "number",
+    "button",
+]
 
 MANUFACTURER = "Frapol"
 MODEL = "Onyx"

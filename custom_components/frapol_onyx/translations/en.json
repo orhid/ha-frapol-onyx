@@ -58,8 +58,121 @@
     "switch": {
       "unit_power": {
         "name": "Unit power"
+      },
+      "schedule_enabled": {
+        "name": "Schedule enabled"
+      },
+      "auto_mode": {
+        "name": "Automatic mode"
+      },
+      "fireplace_mode": {
+        "name": "Fireplace mode"
+      },
+      "alarm_enabled": {
+        "name": "Alarm enabled"
+      },
+      "filter_replacement_procedure": {
+        "name": "Filter replacement procedure"
+      },
+      "gwc_enabled": {
+        "name": "GWC enabled"
+      },
+      "additional_cooler": {
+        "name": "Additional cooler permitted"
+      },
+      "additional_compressor": {
+        "name": "Additional compressor permitted"
+      },
+      "additional_secondary_heater": {
+        "name": "Additional secondary heater permitted"
+      },
+      "additional_gwc": {
+        "name": "Additional GWC permitted"
+      },
+      "additional_duct_ac": {
+        "name": "Duct air conditioning permitted"
+      }
+    },
+    "select": {
+      "schedule_day": {
+        "name": "Schedule day"
+      },
+      "operating_mode": {
+        "name": "Operating mode"
+      },
+      "timed_mode": {
+        "name": "Timed mode"
+      },
+      "temperature_schedule_mode": {
+        "name": "Temperature schedule mode"
+      },
+      "seasonal_mode": {
+        "name": "Seasonal mode"
+      },
+      "gwc_mode": {
+        "name": "GWC mode"
+      },
+      "leading_control_sensor": {
+        "name": "Leading control sensor"
+      }
+    },
+    "number": {
+      "supply_fan_speed_1": {
+        "name": "Supply fan speed 1"
+      },
+      "supply_fan_speed_2": {
+        "name": "Supply fan speed 2"
+      },
+      "supply_fan_speed_3": {
+        "name": "Supply fan speed 3"
+      },
+      "extract_fan_speed_1": {
+        "name": "Extract fan speed 1"
+      },
+      "extract_fan_speed_2": {
+        "name": "Extract fan speed 2"
+      },
+      "extract_fan_speed_3": {
+        "name": "Extract fan speed 3"
+      },
+      "day_comfort_temperature": {
+        "name": "Day comfort temperature"
+      },
+      "night_comfort_temperature": {
+        "name": "Night comfort temperature"
+      },
+      "heat_exchanger_cleaning_hour": {
+        "name": "Heat exchanger cleaning hour"
+      },
+      "temperature_correction_419": {
+        "name": "Temperature correction 419"
+      },
+      "temperature_correction_420": {
+        "name": "Temperature correction 420"
+      },
+      "temperature_correction_421": {
+        "name": "Temperature correction 421"
+      },
+      "temperature_correction_422": {
+        "name": "Temperature correction 422"
+      },
+      "temperature_correction_423": {
+        "name": "Temperature correction 423"
+      },
+      "temperature_correction_424": {
+        "name": "Temperature correction 424"
+      },
+      "temperature_correction_425": {
+        "name": "Temperature correction 425"
+      }
+    },
+    "button": {
+      "supply_filter_reset": {
+        "name": "Reset supply filter runtime"
+      },
+      "extract_filter_reset": {
+        "name": "Reset extract filter runtime"
       }
     }
   }
 }
-

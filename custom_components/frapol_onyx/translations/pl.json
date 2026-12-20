@@ -34,7 +34,7 @@
   "entity": {
     "sensor": {
       "comfort_temperature": {
-        "name": "Temperatura komfortowa"
+        "name": "Temperatura komfortu"
       },
       "outdoor_temperature": {
         "name": "Temperatura zewnętrzna"
@@ -58,6 +58,120 @@
     "switch": {
       "unit_power": {
         "name": "Zasilanie centrali"
+      },
+      "schedule_enabled": {
+        "name": "Harmonogram włączony"
+      },
+      "auto_mode": {
+        "name": "Tryb automatyczny"
+      },
+      "fireplace_mode": {
+        "name": "Tryb kominkowy"
+      },
+      "alarm_enabled": {
+        "name": "Alarm włączony"
+      },
+      "filter_replacement_procedure": {
+        "name": "Procedura wymiany filtrów"
+      },
+      "gwc_enabled": {
+        "name": "GWC włączony"
+      },
+      "additional_cooler": {
+        "name": "Zezwolenie na dodatkową chłodnicę"
+      },
+      "additional_compressor": {
+        "name": "Zezwolenie na dodatkowy kompresor"
+      },
+      "additional_secondary_heater": {
+        "name": "Zezwolenie na dodatkową nagrzewnicę wtórną"
+      },
+      "additional_gwc": {
+        "name": "Zezwolenie na dodatkowy GWC"
+      },
+      "additional_duct_ac": {
+        "name": "Zezwolenie na klimatyzację kanałową"
+      }
+    },
+    "select": {
+      "schedule_day": {
+        "name": "Dzień harmonogramu"
+      },
+      "operating_mode": {
+        "name": "Tryb pracy"
+      },
+      "timed_mode": {
+        "name": "Tryb czasowy"
+      },
+      "temperature_schedule_mode": {
+        "name": "Tryb harmonogramu temperatury"
+      },
+      "seasonal_mode": {
+        "name": "Tryb sezonowy"
+      },
+      "gwc_mode": {
+        "name": "Tryb GWC"
+      },
+      "leading_control_sensor": {
+        "name": "Czujnik sterujący"
+      }
+    },
+    "number": {
+      "supply_fan_speed_1": {
+        "name": "Prędkość wentylatora nawiewnego 1"
+      },
+      "supply_fan_speed_2": {
+        "name": "Prędkość wentylatora nawiewnego 2"
+      },
+      "supply_fan_speed_3": {
+        "name": "Prędkość wentylatora nawiewnego 3"
+      },
+      "extract_fan_speed_1": {
+        "name": "Prędkość wentylatora wywiewnego 1"
+      },
+      "extract_fan_speed_2": {
+        "name": "Prędkość wentylatora wywiewnego 2"
+      },
+      "extract_fan_speed_3": {
+        "name": "Prędkość wentylatora wywiewnego 3"
+      },
+      "day_comfort_temperature": {
+        "name": "Dzienna temperatura komfortowa"
+      },
+      "night_comfort_temperature": {
+        "name": "Nocna temperatura komfortowa"
+      },
+      "heat_exchanger_cleaning_hour": {
+        "name": "Godzina czyszczenia wymiennika"
+      },
+      "temperature_correction_419": {
+        "name": "Korekta temperatury nawiewu"
+      },
+      "temperature_correction_420": {
+        "name": "Korekta temperatury wywiewu"
+      },
+      "temperature_correction_421": {
+        "name": "Korekta temperatury czerpni"
+      },
+      "temperature_correction_422": {
+        "name": "Korekta temperatury wyrzutni"
+      },
+      "temperature_correction_423": {
+        "name": "Korekta temperatury gwc"
+      },
+      "temperature_correction_424": {
+        "name": "Korekta temperatury dodatkowego czujnika"
+      },
+      "temperature_correction_425": {
+        "name": "Korekta temperatury scp"
+      }
+    },
+    "button": {
+      "supply_filter_reset": {
+        "name": "Reset czasu pracy filtra nawiewu"
+      },
+      "extract_filter_reset": {
+        "name": "Reset czasu pracy filtra wywiewu"
       }
     }
   }
