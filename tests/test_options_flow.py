@@ -3,11 +3,17 @@ from homeassistant.data_entry_flow import FlowResultType
 
 
 @pytest.mark.asyncio
-async def test_options_flow_form(hass, mock_config_entry):
+async def test_options_flow_form(
+    hass,
+    mock_config_entry,
+    mock_hub,
+    enable_custom_integrations,
+):
     """Test displaying the options form."""
     mock_config_entry.add_to_hass(hass)
 
     await hass.config_entries.async_setup(mock_config_entry.entry_id)
+
     result = await hass.config_entries.options.async_init(mock_config_entry.entry_id)
 
     assert result["type"] == FlowResultType.FORM
@@ -15,11 +21,17 @@ async def test_options_flow_form(hass, mock_config_entry):
 
 
 @pytest.mark.asyncio
-async def test_options_flow_saves_values(hass, mock_config_entry):
+async def test_options_flow_saves_values(
+    hass,
+    mock_config_entry,
+    mock_hub,
+    enable_custom_integrations,
+):
     """Test saving advanced configuration options."""
     mock_config_entry.add_to_hass(hass)
 
     await hass.config_entries.async_setup(mock_config_entry.entry_id)
+
     result = await hass.config_entries.options.async_init(mock_config_entry.entry_id)
 
     result = await hass.config_entries.options.async_configure(

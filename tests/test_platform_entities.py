@@ -26,9 +26,9 @@ def get_definition(definitions, key):
     return next(item for item in definitions if item.key == key)
 
 
-def make_coordinator(data=None, device_id="test_device"):
+def make_coordinator(hass, data=None, device_id="test_device"):
     coordinator = FrapolCoordinator(
-        hass=MagicMock(),
+        hass=hass,
         hub=SimpleNamespace(
             async_read_register=AsyncMock(),
             async_write_register=AsyncMock(),
@@ -55,30 +55,30 @@ def test_decode_signed_negative():
     assert _decode_signed(65535) == -1
 
 
-def test_number_native_value():
+def test_number_native_value(hass):
     """Test number decoding."""
     definition = get_definition(NUMBERS, "supply_temperature_correction")
-    coordinator = SimpleNamespace(data={"registers": {definition.address: 65535}})
+    coordinator = make_coordinator(hass, data={"registers": {definition.address: 65535}})
 
     entity = FrapolNumber(coordinator, definition)
 
     assert entity.native_value == -0.1
 
 
-def test_number_native_value_missing():
+def test_number_native_value_missing(hass):
     """Test missing number register."""
     definition = get_definition(NUMBERS, "supply_temperature_correction")
-    coordinator = SimpleNamespace(data={"registers": {}})
+    coordinator = make_coordinator(hass, data={"registers": {}})
 
     entity = FrapolNumber(coordinator, definition)
 
     assert entity.native_value is None
 
 
-def test_number_dynamic_limits():
+def test_number_dynamic_limits(hass):
     """Test dynamic temperature limits."""
     definition = get_definition(NUMBERS, "day_comfort_temperature")
-    coordinator = SimpleNamespace(data={"registers": {599: 16, 600: 28}})
+    coordinator = make_coordinator(hass, data={"registers": {599: 16, 600: 28}})
 
     entity = FrapolNumber(coordinator, definition)
 
@@ -86,10 +86,10 @@ def test_number_dynamic_limits():
     assert entity.native_max_value == 28.0
 
 
-def test_number_dynamic_limits_fallback():
+def test_number_dynamic_limits_fallback(hass):
     """Test default limits when dynamic registers are unavailable."""
     definition = get_definition(NUMBERS, "day_comfort_temperature")
-    coordinator = SimpleNamespace(data={"registers": {}})
+    coordinator = make_coordinator(hass, data={"registers": {}})
 
     entity = FrapolNumber(coordinator, definition)
 
@@ -131,42 +131,42 @@ async def test_number_set_negative_signed_value(hass):
     coordinator.async_request_refresh.assert_awaited_once()
 
 
-def test_select_current_option():
+def test_select_current_option(hass):
     """Test reading a selected option."""
     definition = get_definition(SELECTS, "operating_mode")
-    coordinator = SimpleNamespace(data={"registers": {69: 2}})
+    coordinator = make_coordinator(hass, data={"registers": {69: 2}})
 
     entity = FrapolSelect(coordinator, definition)
 
     assert entity.current_option == "speed_2"
 
 
-def test_select_unknown_value():
+def test_select_unknown_value(hass):
     """Test an unknown select register value."""
     definition = get_definition(SELECTS, "operating_mode")
-    coordinator = SimpleNamespace(data={"registers": {69: 99}})
+    coordinator = make_coordinator(hass, data={"registers": {69: 99}})
 
     entity = FrapolSelect(coordinator, definition)
 
     assert entity.current_option is None
 
 
-def test_select_missing_register():
+def test_select_missing_register(hass):
     """Test missing select register."""
     definition = get_definition(SELECTS, "operating_mode")
-    coordinator = SimpleNamespace(data={"registers": {}})
+    coordinator = make_coordinator(hass, data={"registers": {}})
 
     entity = FrapolSelect(coordinator, definition)
 
     assert entity.current_option is None
 
 
-def test_seasonal_mode_read_mapping():
+def test_seasonal_mode_read_mapping(hass):
     """Test the multiple read values representing automatic seasonal mode."""
     definition = get_definition(SELECTS, "seasonal_mode")
 
     for raw_value in (4, 5, 6):
-        coordinator = SimpleNamespace(data={"registers": {102: raw_value}})
+        coordinator = make_coordinator(hass, data={"registers": {102: raw_value}})
         entity = FrapolSelect(coordinator, definition)
 
         assert entity.current_option == "auto"
@@ -203,50 +203,50 @@ async def test_select_invalid_option(hass):
     coordinator.hub.async_write_register.assert_not_awaited()
 
 
-def test_register_switch_on():
+def test_register_switch_on(hass):
     """Test a regular register switch."""
     definition = get_definition(SWITCHES, "schedule_enabled")
-    coordinator = SimpleNamespace(data={"registers": {60: 1}})
+    coordinator = make_coordinator(hass, data={"registers": {60: 1}})
 
     entity = FrapolRegisterSwitch(coordinator, definition)
 
     assert entity.is_on is True
 
 
-def test_register_switch_off():
+def test_register_switch_off(hass):
     """Test an off register switch."""
     definition = get_definition(SWITCHES, "schedule_enabled")
-    coordinator = SimpleNamespace(data={"registers": {60: 0}})
+    coordinator = make_coordinator(hass, data={"registers": {60: 0}})
 
     entity = FrapolRegisterSwitch(coordinator, definition)
 
     assert entity.is_on is False
 
 
-def test_register_switch_missing_register():
+def test_register_switch_missing_register(hass):
     """Test a missing register defaults to off."""
     definition = get_definition(SWITCHES, "schedule_enabled")
-    coordinator = SimpleNamespace(data={"registers": {}})
+    coordinator = make_coordinator(hass, data={"registers": {}})
 
     entity = FrapolRegisterSwitch(coordinator, definition)
 
     assert entity.is_on is False
 
 
-def test_bitmask_switch_on():
+def test_bitmask_switch_on(hass):
     """Test reading an enabled bitmask switch."""
     definition = get_definition(SWITCHES, "additional_cooler")
-    coordinator = SimpleNamespace(data={"registers": {144: 0b00001}})
+    coordinator = make_coordinator(hass, data={"registers": {144: 0b00001}})
 
     entity = FrapolRegisterSwitch(coordinator, definition)
 
     assert entity.is_on is True
 
 
-def test_bitmask_switch_off():
+def test_bitmask_switch_off(hass):
     """Test reading a disabled bitmask switch."""
     definition = get_definition(SWITCHES, "additional_cooler")
-    coordinator = SimpleNamespace(data={"registers": {144: 0b00010}})
+    coordinator = make_coordinator(hass, data={"registers": {144: 0b00010}})
 
     entity = FrapolRegisterSwitch(coordinator, definition)
 
