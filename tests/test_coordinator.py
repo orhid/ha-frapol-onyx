@@ -1,13 +1,14 @@
+from unittest.mock import AsyncMock
+
 import pytest
 from homeassistant.helpers.update_coordinator import UpdateFailed
 from pymodbus.exceptions import ModbusException
-from unittest.mock import AsyncMock
 
 from custom_components.frapol_onyx.coordinator import FrapolCoordinator
 from custom_components.frapol_onyx.definitions import (
     CONTROL_REGISTERS,
-    READ_REGISTERS,
     POWER_REGISTER,
+    READ_REGISTERS,
     SENSORS,
 )
 
@@ -120,9 +121,9 @@ async def test_all_defined_sensors_are_read(hass):
     assert expected_sensor_keys.issubset(data)
     assert "power" in data
 
-    expected_reads = [
-        sensor.address for sensor in SENSORS
-    ] + [POWER_REGISTER] + list(READ_REGISTERS)
+    expected_reads = (
+        [sensor.address for sensor in SENSORS] + [POWER_REGISTER] + list(READ_REGISTERS)
+    )
 
     assert hub.reads == expected_reads
 
@@ -165,9 +166,7 @@ async def test_required_sensor_failure_raises_update_failed(hass):
     """A failure reading a required sensor should fail the update."""
     values = make_register_values()
     hub = MockHub(values)
-    hub.async_read_register = AsyncMock(
-        side_effect=ModbusException("Connection failure")
-    )
+    hub.async_read_register = AsyncMock(side_effect=ModbusException("Connection failure"))
 
     coordinator = FrapolCoordinator(
         hass=hass,
