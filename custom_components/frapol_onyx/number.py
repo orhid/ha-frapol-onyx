@@ -3,11 +3,17 @@ from homeassistant.components.number import (
     NumberMode,
 )
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .definitions import NUMBERS
 from .entity import FrapolEntity
+
+PRIMARY_CONTROL_NUMBERS = {
+    "day_comfort_temperature",
+    "night_comfort_temperature",
+}
 
 
 def _decode_signed(value: int) -> int:
@@ -37,6 +43,9 @@ class FrapolNumber(FrapolEntity, NumberEntity):
         self._attr_native_max_value = definition.maximum
         self._attr_native_step = definition.step
         self._attr_mode = NumberMode.BOX
+
+        if definition.key not in PRIMARY_CONTROL_NUMBERS:
+            self._attr_entity_category = EntityCategory.CONFIG
 
     @property
     def native_min_value(self) -> float:

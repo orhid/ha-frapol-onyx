@@ -9,7 +9,12 @@ from homeassistant.helpers.update_coordinator import (
 from pymodbus.exceptions import ModbusException
 
 from .const import DOMAIN
-from .definitions import POWER_REGISTER, READ_REGISTERS, SENSORS
+from .definitions import (
+    BINARY_SENSORS,
+    POWER_REGISTER,
+    READ_REGISTERS,
+    SENSORS,
+)
 from .hub import FrapolHub
 
 _LOGGER = logging.getLogger(__name__)
@@ -40,16 +45,27 @@ class FrapolCoordinator(DataUpdateCoordinator):
         data = {}
 
         try:
+            for definition in BINARY_SENSORS:
+                raw_value = await self.hub.async_read_register(definition.address)
+                data[definition.key] = bool(raw_value)
+
             for sensor in SENSORS:
                 try:
                     raw_value = await self.hub.async_read_register(sensor.address)
                 except ModbusException as err:
+                    if not sensor.optional:
+                        raise
+
                     _LOGGER.warning(
-                        "Unable to read sensor %s (register %s): %s",
+                        "Optional sensor %s (register %s) is unavailable: %s",
                         sensor.key,
                         sensor.address,
                         err,
                     )
+                    data[sensor.key] = None
+                    continue
+
+                if raw_value in sensor.invalid_values:
                     data[sensor.key] = None
                     continue
 
@@ -62,6 +78,7 @@ class FrapolCoordinator(DataUpdateCoordinator):
             data["power"] = (await self.hub.async_read_register(POWER_REGISTER)) == 1
 
             registers = {}
+
             for address in READ_REGISTERS:
                 try:
                     registers[address] = await self.hub.async_read_register(address)
@@ -71,6 +88,7 @@ class FrapolCoordinator(DataUpdateCoordinator):
                         address,
                         err,
                     )
+
             data["registers"] = registers
 
             return data

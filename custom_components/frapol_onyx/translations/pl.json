@@ -52,16 +52,16 @@
         "name": "Temperatura czujnika sterującego"
       },
       "intake_temperature": {
-        "name": "Temperatura powietrza nawiewanego do centrali"
+        "name": "Temperatura czerpni"
       },
       "exhaust_temperature": {
-        "name": "Temperatura powietrza usuwanego z pomieszczeń"
+        "name": "Temperatura wyrzutni"
       },
       "supply_temperature": {
-        "name": "Temperatura powietrza nawiewanego do pomieszczeń"
+        "name": "Temperatura nawiewu"
       },
       "extract_temperature": {
-        "name": "Temperatura powietrza wywiewanego z pomieszczeń"
+        "name": "Temperatura wywiewu"
       },
       "additional_temperature": {
         "name": "Temperatura dodatkowego czujnika"
@@ -78,17 +78,8 @@
       "secondary_heater_temperature": {
         "name": "Temperatura za nagrzewnicą wtórną"
       },
-      "gwc_active": {
-        "name": "GWC aktywne"
-      },
       "gwc_temperature": {
         "name": "Temperatura GWC"
-      },
-      "gwc_regeneration": {
-        "name": "Regeneracja GWC"
-      },
-      "cooler_active": {
-        "name": "Chłodnica aktywna"
       },
       "cooler_output": {
         "name": "Moc chłodnicy"
@@ -105,12 +96,6 @@
       "days_until_lockout": {
         "name": "Dni do blokady centrali"
       },
-      "supply_filter_replacement_required": {
-        "name": "Wymagana wymiana filtra nawiewnego"
-      },
-      "extract_filter_replacement_required": {
-        "name": "Wymagana wymiana filtra wywiewnego"
-      },
       "supply_filter_dirt_level": {
         "name": "Zabrudzenie filtra nawiewnego"
       },
@@ -126,44 +111,20 @@
       "compressor_output": {
         "name": "Moc sprężarki"
       },
-      "compressor_alarm": {
-        "name": "Alarm sprężarki"
-      },
-      "compressor_defrost": {
-        "name": "Odszranianie sprężarki"
-      },
       "secondary_heater_type": {
         "name": "Typ nagrzewnicy wtórnej"
-      },
-      "secondary_heater_active": {
-        "name": "Nagrzewnica wtórna aktywna"
       },
       "secondary_heater_output": {
         "name": "Moc nagrzewnicy wtórnej"
       },
-      "secondary_heater_temperature_limit_exceeded": {
-        "name": "Przekroczony limit temperatury nagrzewnicy wtórnej"
-      },
       "primary_heater_type": {
         "name": "Typ nagrzewnicy wstępnej"
-      },
-      "primary_heater_active": {
-        "name": "Nagrzewnica wstępna aktywna"
       },
       "primary_heater_output": {
         "name": "Moc nagrzewnicy wstępnej"
       },
-      "primary_heater_temperature_limit_exceeded": {
-        "name": "Przekroczony limit temperatury nagrzewnicy wstępnej"
-      },
-      "supply_fan_running": {
-        "name": "Wentylator nawiewny pracuje"
-      },
       "supply_fan_output": {
         "name": "Wydajność wentylatora nawiewnego"
-      },
-      "extract_fan_running": {
-        "name": "Wentylator wywiewny pracuje"
       },
       "extract_fan_output": {
         "name": "Wydajność wentylatora wywiewnego"
@@ -179,27 +140,47 @@
       },
       "extract_airflow": {
         "name": "Przepływ powietrza wywiewnego"
+      }
+    },
+    "binary_sensor": {
+      "gwc_active": {
+        "name": "GWC aktywne"
       },
-      "comfort_temperature": {
-        "name": "Temperatura komfortu"
+      "gwc_regeneration": {
+        "name": "Regeneracja GWC"
       },
-      "outdoor_temperature": {
-        "name": "Temperatura zewnętrzna"
+      "cooler_active": {
+        "name": "Chłodnica aktywna"
       },
-      "leading_temperature": {
-        "name": "Temperatura nawiewu przed nagrzewnicą"
+      "supply_filter_replacement_required": {
+        "name": "Wymagana wymiana filtra nawiewnego"
       },
-      "intake_temperature": {
-        "name": "Temperatura czerpni"
+      "extract_filter_replacement_required": {
+        "name": "Wymagana wymiana filtra wywiewnego"
       },
-      "exhaust_temperature": {
-        "name": "Temperatura wyrzutni"
+      "compressor_alarm": {
+        "name": "Alarm sprężarki"
       },
-      "supply_temperature": {
-        "name": "Temperatura nawiewu"
+      "compressor_defrost": {
+        "name": "Odszranianie sprężarki"
       },
-      "extract_temperature": {
-        "name": "Temperatura wywiewu"
+      "secondary_heater_active": {
+        "name": "Nagrzewnica wtórna aktywna"
+      },
+      "secondary_heater_temperature_limit_exceeded": {
+        "name": "Przekroczony limit temperatury nagrzewnicy wtórnej"
+      },
+      "primary_heater_active": {
+        "name": "Nagrzewnica wstępna aktywna"
+      },
+      "primary_heater_temperature_limit_exceeded": {
+        "name": "Przekroczony limit temperatury nagrzewnicy wstępnej"
+      },
+      "supply_fan_running": {
+        "name": "Wentylator nawiewny pracuje"
+      },
+      "extract_fan_running": {
+        "name": "Wentylator wywiewny pracuje"
       }
     },
     "switch": {
@@ -242,25 +223,70 @@
     },
     "select": {
       "schedule_day": {
-        "name": "Dzień harmonogramu"
+        "name": "Dzień harmonogramu",
+        "state": {
+          "monday": "Poniedziałek",
+          "tuesday": "Wtorek",
+          "wednesday": "Środa",
+          "thursday": "Czwartek",
+          "friday": "Piątek",
+          "saturday": "Sobota",
+          "sunday": "Niedziela"
+        }
       },
       "operating_mode": {
-        "name": "Tryb pracy"
+        "name": "Tryb pracy",
+        "state": {
+          "off": "Wyłączony",
+          "speed_1": "Prędkość 1",
+          "speed_2": "Prędkość 2",
+          "speed_3": "Prędkość 3",
+          "pause": "Pauza"
+        }
       },
       "timed_mode": {
-        "name": "Tryb czasowy"
+        "name": "Tryb czasowy",
+        "state": {
+          "none": "Brak",
+          "away": "Nieobecność",
+          "party": "Impreza",
+          "ventilation": "Wietrzenie"
+        }
       },
       "temperature_schedule_mode": {
-        "name": "Tryb harmonogramu temperatury"
+        "name": "Tryb harmonogramu temperatury",
+        "state": {
+          "schedule": "Harmonogram",
+          "day_temperature": "Temperatura dzienna",
+          "night_temperature": "Temperatura nocna"
+        }
       },
       "seasonal_mode": {
-        "name": "Tryb sezonowy"
+        "name": "Tryb sezonowy",
+        "state": {
+          "disabled": "Wyłączony",
+          "summer": "Lato",
+          "winter": "Zima",
+          "auto": "Automatyczny",
+          "ventilation": "Wentylacja"
+        }
       },
       "gwc_mode": {
-        "name": "Tryb GWC"
+        "name": "Tryb GWC",
+        "state": {
+          "winter": "Zima",
+          "summer": "Lato",
+          "auto": "Automatyczny"
+        }
       },
       "leading_control_sensor": {
-        "name": "Czujnik sterujący"
+        "name": "Czujnik sterujący",
+        "state": {
+          "supply": "Nawiew",
+          "extract": "Wywiew",
+          "t5_panel": "Panel T5",
+          "simple_touch": "Simple Touch"
+        }
       }
     },
     "number": {
@@ -291,26 +317,26 @@
       "heat_exchanger_cleaning_hour": {
         "name": "Godzina czyszczenia wymiennika"
       },
-      "temperature_correction_419": {
+      "supply_temperature_correction": {
         "name": "Korekta temperatury nawiewu"
       },
-      "temperature_correction_420": {
+      "extract_temperature_correction": {
         "name": "Korekta temperatury wywiewu"
       },
-      "temperature_correction_421": {
+      "intake_temperature_correction": {
         "name": "Korekta temperatury czerpni"
       },
-      "temperature_correction_422": {
+      "exhaust_temperature_correction": {
         "name": "Korekta temperatury wyrzutni"
       },
-      "temperature_correction_423": {
-        "name": "Korekta temperatury gwc"
+      "gwc_temperature_correction": {
+        "name": "Korekta temperatury GWC"
       },
-      "temperature_correction_424": {
+      "additional_temperature_correction": {
         "name": "Korekta temperatury dodatkowego czujnika"
       },
-      "temperature_correction_425": {
-        "name": "Korekta temperatury scp"
+      "scp_temperature_correction": {
+        "name": "Korekta temperatury SCP"
       }
     },
     "button": {

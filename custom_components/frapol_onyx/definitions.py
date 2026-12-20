@@ -20,6 +20,8 @@ class SensorDefinition:
     device_class: SensorDeviceClass | None = None
     state_class: SensorStateClass | None = None
     unit: str | None = None
+    invalid_values: tuple[int, ...] = ()
+    optional: bool = False
 
 
 @dataclass(frozen=True)
@@ -82,6 +84,7 @@ def _temperature(key: str, address: int) -> SensorDefinition:
         device_class=SensorDeviceClass.TEMPERATURE,
         state_class=SensorStateClass.MEASUREMENT,
         unit=UnitOfTemperature.CELSIUS,
+        invalid_values=(32767,),
     )
 
 
@@ -89,6 +92,8 @@ def _float_sensor(
     key: str,
     address: int,
     unit: str | None = None,
+    *,
+    optional: bool = False,
 ) -> SensorDefinition:
     """Create a provisional signed, scaled sensor definition."""
     return SensorDefinition(
@@ -99,6 +104,7 @@ def _float_sensor(
         precision=1,
         state_class=SensorStateClass.MEASUREMENT,
         unit=unit,
+        optional=optional,
     )
 
 
@@ -121,11 +127,37 @@ def _status_sensor(key: str, address: int) -> SensorDefinition:
     return SensorDefinition(key=key, address=address)
 
 
+@dataclass(frozen=True)
+class BinarySensorDefinition:
+    """Definition of a binary Frapol sensor."""
+
+    key: str
+    address: int
+
+
+BINARY_SENSORS = (
+    BinarySensorDefinition("gwc_active", 215),
+    BinarySensorDefinition("gwc_regeneration", 217),
+    BinarySensorDefinition("cooler_active", 218),
+    BinarySensorDefinition("supply_filter_replacement_required", 225),
+    BinarySensorDefinition("extract_filter_replacement_required", 228),
+    BinarySensorDefinition("compressor_alarm", 235),
+    BinarySensorDefinition("compressor_defrost", 236),
+    BinarySensorDefinition("secondary_heater_active", 238),
+    BinarySensorDefinition("secondary_heater_temperature_limit_exceeded", 240),
+    BinarySensorDefinition("primary_heater_active", 242),
+    BinarySensorDefinition("primary_heater_temperature_limit_exceeded", 244),
+    BinarySensorDefinition("supply_fan_running", 246),
+    BinarySensorDefinition("extract_fan_running", 248),
+)
+
+
 SENSORS = (
-    # Air quality
+    # Air quality.
+    # Encoding is provisional pending raw-register verification.
     _float_sensor("co2", 82, "ppm"),
     _float_sensor("relative_humidity", 84, "%"),
-    # Unit status and temperatures
+    # Unit status and temperatures.
     _status_sensor("unit_status", 200),
     _integer_sensor("comfort_temperature", 201, UnitOfTemperature.CELSIUS),
     _temperature("outdoor_temperature", 202),
@@ -139,49 +171,36 @@ SENSORS = (
     _temperature("advanced_plus_temperature", 212),
     _temperature("primary_heater_temperature", 213),
     _temperature("secondary_heater_temperature", 214),
-    # Ground heat exchanger
-    _status_sensor("gwc_active", 215),
+    # Ground heat exchanger.
     _temperature("gwc_temperature", 216),
-    _status_sensor("gwc_regeneration", 217),
-    # Cooler
-    _status_sensor("cooler_active", 218),
+    # Cooler.
     _integer_sensor("cooler_output", 219, "%"),
     _integer_sensor("cooler_lockout_time", 220),
-    # Unit runtime and service
+    # Unit runtime and service.
     _integer_sensor("operating_days", 221, "d"),
     _integer_sensor("days_until_service", 222, "d"),
     _integer_sensor("days_until_lockout", 223, "d"),
-    # Filters
-    _status_sensor("supply_filter_replacement_required", 225),
-    _status_sensor("extract_filter_replacement_required", 228),
+    # Filters.
     _float_sensor("supply_filter_dirt_level", 230, "%"),
     _integer_sensor("supply_filter_operating_days", 231, "d"),
     _float_sensor("extract_filter_dirt_level", 232, "%"),
     _integer_sensor("extract_filter_operating_days", 233, "d"),
-    # Compressor
+    # Compressor.
     _float_sensor("compressor_output", 234, "%"),
-    _status_sensor("compressor_alarm", 235),
-    _status_sensor("compressor_defrost", 236),
-    # Secondary heater
+    # Secondary heater.
     _status_sensor("secondary_heater_type", 237),
-    _status_sensor("secondary_heater_active", 238),
     _float_sensor("secondary_heater_output", 239, "%"),
-    _status_sensor("secondary_heater_temperature_limit_exceeded", 240),
-    # Primary heater
+    # Primary heater.
     _status_sensor("primary_heater_type", 241),
-    _status_sensor("primary_heater_active", 242),
     _float_sensor("primary_heater_output", 243, "%"),
-    _status_sensor("primary_heater_temperature_limit_exceeded", 244),
-    # Fans
-    _status_sensor("supply_fan_running", 246),
+    # Fans.
     _integer_sensor("supply_fan_output", 247, "%"),
-    _status_sensor("extract_fan_running", 248),
     _integer_sensor("extract_fan_output", 249, "%"),
-    # Duct pressure and airflow
-    _float_sensor("supply_duct_pressure", 625, "Pa"),
-    _float_sensor("extract_duct_pressure", 626, "Pa"),
-    _float_sensor("supply_airflow", 627, "m³/s"),
-    _float_sensor("extract_airflow", 628, "m³/s"),
+    # Duct pressure and airflow.
+    _float_sensor("supply_duct_pressure", 625, "Pa", optional=True),
+    _float_sensor("extract_duct_pressure", 626, "Pa", optional=True),
+    _float_sensor("supply_airflow", 627, "m³/s", optional=True),
+    _float_sensor("extract_airflow", 628, "m³/s", optional=True),
 )
 
 

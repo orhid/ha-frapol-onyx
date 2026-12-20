@@ -1,14 +1,17 @@
 import json
 from pathlib import Path
 
-from custom_components.frapol_onyx.definitions import SENSORS
+from custom_components.frapol_onyx.definitions import (
+    BINARY_SENSORS,
+    SELECTS,
+    SENSORS,
+)
 
 BASE_PATH = Path(__file__).parent.parent / "custom_components" / "frapol_onyx"
 
 
 def load_translation(language):
     """Load a translation file."""
-
     path = BASE_PATH / "translations" / f"{language}.json"
 
     with path.open(encoding="utf-8") as file:
@@ -16,22 +19,49 @@ def load_translation(language):
 
 
 def test_all_sensors_have_translations():
-    """Ensure every sensor has EN and PL names."""
+    """Ensure every ordinary sensor has EN and PL names."""
+    expected_keys = {sensor.key for sensor in SENSORS}
 
     for language in ("en", "pl"):
-        translations = load_translation(language)
+        entities = load_translation(language)["entity"]["sensor"]
 
-        entities = translations["entity"]["sensor"]
+        assert set(entities) == expected_keys
 
-        for sensor in SENSORS:
-            assert sensor.key in entities, f"Missing {language} translation: {sensor.key}"
+        for key in expected_keys:
+            assert entities[key].get("name")
 
-            assert entities[sensor.key].get("name"), f"Missing {language} name: {sensor.key}"
+
+def test_all_binary_sensors_have_translations():
+    """Ensure every binary sensor has EN and PL names."""
+    expected_keys = {sensor.key for sensor in BINARY_SENSORS}
+
+    for language in ("en", "pl"):
+        entities = load_translation(language)["entity"]["binary_sensor"]
+
+        assert set(entities) == expected_keys
+
+        for key in expected_keys:
+            assert entities[key].get("name")
+
+
+def test_all_select_options_have_translations():
+    """Ensure every select option has EN and PL translations."""
+    for language in ("en", "pl"):
+        entities = load_translation(language)["entity"]["select"]
+
+        for definition in SELECTS:
+            assert definition.key in entities
+
+            translated_options = entities[definition.key].get("state", {})
+            expected_options = {option.value for option in definition.options}
+
+            assert set(translated_options) == expected_options, (
+                f"Incorrect {language} options for {definition.key}"
+            )
 
 
 def test_power_switch_has_translations():
-    """Ensure power switch has EN and PL names."""
-
+    """Ensure the power switch has EN and PL names."""
     for language in ("en", "pl"):
         translations = load_translation(language)
 

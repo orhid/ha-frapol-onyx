@@ -1,10 +1,17 @@
 from homeassistant.components.select import SelectEntity
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .definitions import SELECTS
 from .entity import FrapolEntity
+
+PRIMARY_CONTROL_SELECTS = {
+    "operating_mode",
+    "timed_mode",
+    "seasonal_mode",
+}
 
 
 async def async_setup_entry(
@@ -26,6 +33,9 @@ class FrapolSelect(FrapolEntity, SelectEntity):
         self.definition = definition
         self._attr_translation_key = definition.key
         self._attr_options = [option.value for option in definition.options]
+
+        if definition.key not in PRIMARY_CONTROL_SELECTS:
+            self._attr_entity_category = EntityCategory.CONFIG
 
     @property
     def current_option(self) -> str | None:

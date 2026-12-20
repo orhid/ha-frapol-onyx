@@ -6,6 +6,7 @@ from pymodbus.exceptions import ModbusException
 
 from custom_components.frapol_onyx.coordinator import FrapolCoordinator
 from custom_components.frapol_onyx.definitions import (
+    BINARY_SENSORS,
     CONTROL_REGISTERS,
     POWER_REGISTER,
     READ_REGISTERS,
@@ -33,6 +34,7 @@ class MockHub:
 def make_register_values(overrides=None):
     """Create values for every defined sensor and the power register."""
     values = {sensor.address: 0 for sensor in SENSORS}
+    values.update({sensor.address: 0 for sensor in BINARY_SENSORS})
     values[POWER_REGISTER] = 1
 
     if overrides:
@@ -122,10 +124,13 @@ async def test_all_defined_sensors_are_read(hass):
     assert "power" in data
 
     expected_reads = (
-        [sensor.address for sensor in SENSORS] + [POWER_REGISTER] + list(READ_REGISTERS)
+        [sensor.address for sensor in BINARY_SENSORS]
+        + [sensor.address for sensor in SENSORS]
+        + [POWER_REGISTER]
+        + list(READ_REGISTERS)
     )
 
-    assert hub.reads == expected_reads
+    assert sorted(hub.reads) == sorted(expected_reads)
 
 
 @pytest.mark.asyncio
@@ -220,3 +225,47 @@ async def test_signed_temperature_boundaries(hass, raw_value, expected):
     data = await coordinator._async_update_data()
 
     assert data["outdoor_temperature"] == expected
+
+
+@pytest.mark.asyncio
+async def test_temperature_invalid_max_value_is_none(hass):
+    """A raw temperature value of 32767 represents an invalid reading."""
+    values = make_register_values({202: 32767})
+    coordinator = make_coordinator(hass, MockHub(values))
+
+    data = await coordinator._async_update_data()
+
+    assert data["outdoor_temperature"] is None
+
+
+@pytest.mark.asyncio
+async def test_optional_sensor_failure_does_not_fail_update(hass):
+    """An unavailable optional sensor must not fail the coordinator."""
+    values = make_register_values()
+    hub = MockHub(values)
+    hub.values.pop(625)
+
+    coordinator = make_coordinator(hass, hub)
+    data = await coordinator._async_update_data()
+
+    assert data["supply_duct_pressure"] is None
+    assert data["power"] is True
+
+
+@pytest.mark.asyncio
+async def test_binary_sensor_values_are_boolean(hass):
+    """Binary status registers should be exposed as booleans."""
+    values = make_register_values(
+        {
+            215: 1,
+            217: 0,
+            218: 1,
+        }
+    )
+
+    coordinator = make_coordinator(hass, MockHub(values))
+    data = await coordinator._async_update_data()
+
+    assert data["gwc_active"] is True
+    assert data["gwc_regeneration"] is False
+    assert data["cooler_active"] is True

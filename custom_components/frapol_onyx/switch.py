@@ -1,5 +1,6 @@
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
@@ -51,6 +52,9 @@ class FrapolRegisterSwitch(FrapolEntity, SwitchEntity):
         super().__init__(coordinator, definition.key)
         self.definition = definition
         self._attr_translation_key = definition.key
+
+        if definition.key != "fireplace_mode":
+            self._attr_entity_category = EntityCategory.CONFIG
 
     @property
     def is_on(self) -> bool:

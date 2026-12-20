@@ -16,7 +16,6 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up Frapol sensors."""
-
     coordinator = entry.runtime_data
 
     async_add_entities(FrapolSensor(coordinator, definition) for definition in SENSORS)
