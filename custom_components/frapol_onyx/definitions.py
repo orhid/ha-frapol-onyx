@@ -70,6 +70,7 @@ class NumberDefinition:
 # This is an assumption to verify against the controller.
 # ---------------------------------------------------------------------------
 
+
 def _temperature(key: str, address: int) -> SensorDefinition:
     """Create a temperature sensor definition."""
     return SensorDefinition(
@@ -124,7 +125,6 @@ SENSORS = (
     # Air quality
     _float_sensor("co2", 82, "ppm"),
     _float_sensor("relative_humidity", 84, "%"),
-
     # Unit status and temperatures
     _status_sensor("unit_status", 200),
     _integer_sensor("comfort_temperature", 201, UnitOfTemperature.CELSIUS),
@@ -139,22 +139,18 @@ SENSORS = (
     _temperature("advanced_plus_temperature", 212),
     _temperature("primary_heater_temperature", 213),
     _temperature("secondary_heater_temperature", 214),
-
     # Ground heat exchanger
     _status_sensor("gwc_active", 215),
     _temperature("gwc_temperature", 216),
     _status_sensor("gwc_regeneration", 217),
-
     # Cooler
     _status_sensor("cooler_active", 218),
     _integer_sensor("cooler_output", 219, "%"),
     _integer_sensor("cooler_lockout_time", 220),
-
     # Unit runtime and service
     _integer_sensor("operating_days", 221, "d"),
     _integer_sensor("days_until_service", 222, "d"),
     _integer_sensor("days_until_lockout", 223, "d"),
-
     # Filters
     _status_sensor("supply_filter_replacement_required", 225),
     _status_sensor("extract_filter_replacement_required", 228),
@@ -162,30 +158,25 @@ SENSORS = (
     _integer_sensor("supply_filter_operating_days", 231, "d"),
     _float_sensor("extract_filter_dirt_level", 232, "%"),
     _integer_sensor("extract_filter_operating_days", 233, "d"),
-
     # Compressor
     _float_sensor("compressor_output", 234, "%"),
     _status_sensor("compressor_alarm", 235),
     _status_sensor("compressor_defrost", 236),
-
     # Secondary heater
     _status_sensor("secondary_heater_type", 237),
     _status_sensor("secondary_heater_active", 238),
     _float_sensor("secondary_heater_output", 239, "%"),
     _status_sensor("secondary_heater_temperature_limit_exceeded", 240),
-
     # Primary heater
     _status_sensor("primary_heater_type", 241),
     _status_sensor("primary_heater_active", 242),
     _float_sensor("primary_heater_output", 243, "%"),
     _status_sensor("primary_heater_temperature_limit_exceeded", 244),
-
     # Fans
     _status_sensor("supply_fan_running", 246),
     _integer_sensor("supply_fan_output", 247, "%"),
     _status_sensor("extract_fan_running", 248),
     _integer_sensor("extract_fan_output", 249, "%"),
-
     # Duct pressure and airflow
     _float_sensor("supply_duct_pressure", 625, "Pa"),
     _float_sensor("extract_duct_pressure", 626, "Pa"),
@@ -205,7 +196,6 @@ SWITCHES = (
     SwitchDefinition("alarm_enabled", 127),
     SwitchDefinition("filter_replacement_procedure", 139),
     SwitchDefinition("gwc_enabled", 564),
-
     # Register 144 bitmask
     SwitchDefinition("additional_cooler", 144, 0x01),
     SwitchDefinition("additional_compressor", 144, 0x02),
@@ -307,7 +297,6 @@ NUMBERS = (
     NumberDefinition("extract_fan_speed_1", 74, 0, 7000, 1),
     NumberDefinition("extract_fan_speed_2", 75, 0, 7000, 1),
     NumberDefinition("extract_fan_speed_3", 76, 0, 7000, 1),
-
     NumberDefinition(
         "day_comfort_temperature",
         93,
@@ -325,7 +314,6 @@ NUMBERS = (
         dynamic_temperature_limits=True,
     ),
     NumberDefinition("heat_exchanger_cleaning_hour", 138, 1, 24, 1),
-
     NumberDefinition(
         "supply_temperature_correction",
         419,

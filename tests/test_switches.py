@@ -30,11 +30,7 @@ async def test_bitmask_switch_preserves_other_bits():
 
 def test_additional_device_bits():
     """Check all additional-device switch bit assignments."""
-    definitions = {
-        item.key: item.bit
-        for item in SWITCHES
-        if item.address == 144
-    }
+    definitions = {item.key: item.bit for item in SWITCHES if item.address == 144}
 
     assert definitions == {
         "additional_cooler": 0x01,
