@@ -1,0 +1,57 @@
+Tablica;Bity;Kod;Opis błędu;Wartość (hex);Rodzaj potwierdzenia;Adres Modbus;Typ;Zakres;Typ danych
+1;Niskie;E2;Błąd komunikacji z czujnika ciśnienia/przepływu dla nawiewu;0x04;-;49;I/O;0–0xFFFF;uint8_t
+1;Niskie;E3;Błąd komunikacji z czujnika ciśnienia/przepływu dla wywiewu;0x08;-;49;I/O;0–0xFFFF;uint8_t
+1;Niskie;E4;Uszkodzony czujnik temperatury nawiewu. Wstrzymano działanie centrali;0x10;-;49;I/O;0–0xFFFF;uint8_t
+1;Niskie;E5;Uszkodzony czujnik temperatury za wymiennikiem. Wstrzymano działanie centrali;0x20;-;49;I/O;0–0xFFFF;uint8_t
+1;Niskie;E6;Uszkodzony czujnik temperatury wyrzutni. Wstrzymano działanie centrali;0x40;-;49;I/O;0–0xFFFF;uint8_t
+1;Niskie;E7;Błąd komunikacji filtru nawiewu z czujnika ciśnienia/przepływu;0x80;-;49;I/O;0–0xFFFF;uint8_t
+1;Niskie;E8;Błąd komunikacji filtru wywiewu z czujnika ciśnienia/przepływu;0x100;-;49;I/O;0–0xFFFF;uint8_t
+1;Niskie;E9;Uszkodzony czujnik temperatury czerpni. Wstrzymano działanie centrali;0x200;-;49;I/O;0–0xFFFF;uint8_t
+1;Niskie;E10;Uszkodzony czujnik temperatury wyciągu. Wstrzymano działanie centrali;0x400;-;49;I/O;0–0xFFFF;uint8_t
+1;Niskie;E11;System Alarmowania Pożarowego – zatrzymano centralę;0x800;-;49;I/O;0–0xFFFF;uint8_t
+1;Niskie;E12;Brak potwierdzenia pracy wymiennika obrotowego;0x1000;Serwis;49;I/O;0–0xFFFF;uint8_t
+1;Niskie;E13;Uszkodzony czujnik temperatury GW;0x2000;-;49;I/O;0–0xFFFF;uint8_t
+1;Niskie;E15;Zbyt wysoka temperatura nawiewu. Praca centrali wstrzymana;0x8000;-;49;I/O;0–0xFFFF;uint8_t
+1;Wysokie;E16;Przegrzanie nagrz. elek. wtórnej – 3× zadziałanie termostatu;0x01;Serwis;50;I/O;0–0xFFFF;uint8_t
+1;Wysokie;E17;Wymagany przegląd ogólny serwisowy;0x02;Serwis;50;I/O;0–0xFFFF;uint8_t
+1;Wysokie;E18;Zbliża się przegląd okresowy;0x04;Użytkownik;50;I/O;0–0xFFFF;uint8_t
+1;Wysokie;E19;Nieautoryzowane uruchomienie – urządzenie zablokowane;0x08;-;50;I/O;0–0xFFFF;uint8_t
+1;Wysokie;E20;Przegrzanie nagrzewnicy elektrycznej wstępnej;0x10;Serwis;50;I/O;0–0xFFFF;uint8_t
+1;Wysokie;E21;Sygnał z termostatu – możliwe przegrzanie wstępnej;0x20;-;50;I/O;0–0xFFFF;uint8_t
+1;Wysokie;E22;Sygnał z termostatu – możliwe przegrzanie wtórnej;0x40;-;50;I/O;0–0xFFFF;uint8_t
+1;Wysokie;E23;Zbyt niska temp. nawiewu – wstrzymano wentylator;0x80;-;50;I/O;0–0xFFFF;uint8_t
+1;Wysokie;E24;Aktywny termostat nagrz. wtórnej wodnej – wygrzewanie;0x100;-;50;I/O;0–0xFFFF;uint8_t
+1;Wysokie;E25;Aktywny termostat nagrz. wstępnej wodnej – wygrzewanie;0x200;-;50;I/O;0–0xFFFF;uint8_t
+1;Wysokie;E27;Błąd ustawień instalatorskich;0x800;-;50;I/O;0–0xFFFF;uint8_t
+1;Wysokie;E28;Zadziałanie termostatu nagrzewnic;0x1000;Serwis;50;I/O;0–0xFFFF;uint8_t
+1;Wysokie;E29;3× zadziałanie termostatu nagrzewnic – wymagane potwierdzenie;0x2000;-;50;I/O;0–0xFFFF;uint8_t
+1;Wysokie;E30;Błąd ustawień producenta centrali;0x4000;-;50;I/O;0–0xFFFF;uint8_t
+1;Wysokie;E31;Uszkodzony czujnik temperatury wiodącej;0x8000;-;50;I/O;0–0xFFFF;uint8_t
+2;Niskie;E34;Brak potwierdzenia pracy wentylatora nawiewu;0x04;Użytkownik;51;I/O;0–0xFFFF;uint8_t
+2;Niskie;E35;Zbliża się termin wymiany filtra nawiewu;0x08;Użytkownik;51;I/O;0–0xFFFF;uint8_t
+2;Niskie;E36;Zbliża się termin wymiany filtra wywiewu;0x10;Użytkownik;51;I/O;0–0xFFFF;uint8_t
+2;Niskie;E37;Zabrudzenie filtra nawiewu. Wezwij serwis;0x20;Serwis;51;I/O;0–0xFFFF;uint8_t
+2;Niskie;E38;Zabrudzenie filtra wywiewu. Wezwij serwis;0x40;Serwis;51;I/O;0–0xFFFF;uint8_t
+2;Niskie;E41;Tryb awaryjny – filtry zużyte;0x200;-;51;I/O;0–0xFFFF;uint8_t
+2;Niskie;E42;Procedura wymiany filtrów;0x400;-;51;I/O;0–0xFFFF;uint8_t
+2;Niskie;E43;Nieautoryzowana modyfikacja parametru (Modbus);0x800;-;51;I/O;0–0xFFFF;uint8_t
+2;Niskie;E44;Brak potwierdzenia pracy wentylatora wywiewu;0x1000;Użytkownik;51;I/O;0–0xFFFF;uint8_t
+2;Wysokie;E53;Alarm agregatu;0x20;-;52;I/O;0–0xFFFF;uint8_t
+2;Wysokie;E54;Brak potwierdzenia pracy went. nawiewu – Wezwij serwis;0x40;Serwis;52;I/O;0–0xFFFF;uint8_t
+2;Wysokie;E55;Brak potwierdzenia pracy went. wywiewu – Wezwij serwis;0x80;Serwis;52;I/O;0–0xFFFF;uint8_t
+2;Wysokie;E56;Alarm rozmrożeniowy agregatu;0x100;-;52;I/O;0–0xFFFF;uint8_t
+2;Wysokie;E57;Błąd czujnika wilgotności;0x200;-;52;I/O;0–0xFFFF;uint8_t
+2;Wysokie;E58;Błąd czujnika CO₂;0x400;-;52;I/O;0–0xFFFF;uint8_t
+2;Wysokie;E59;Multiplekser – błąd komunikacji;0x800;-;52;I/O;0–0xFFFF;uint8_t
+2;Wysokie;E60;Stały przepływ – błąd czujników ciśnienia;0x1000;-;52;I/O;0–0xFFFF;uint8_t
+2;Wysokie;E61;Brak odczytu poziomu wilgotności – brak połączenia z panelem;0x2000;-;52;I/O;0–0xFFFF;uint8_t
+2;Wysokie;E62;Błąd odczytu temperatury wiodącej – brak połączenia z panelem;0x4000;-;52;I/O;0–0xFFFF;uint8_t
+2;Wysokie;E63;Tryb auto – błąd czujników jakości powietrza;0x8000;-;52;I/O;0–0xFFFF;uint8_t
+3;Niskie;E64;Aktywny sygnał z czujnika dymu;0x01;-;53;I/O;0–0xFFFF;uint8_t
+3;Niskie;E65;Uszkodzenie pompy kondensatu;0x02;-;53;I/O;0–0xFFFF;uint8_t
+3;Niskie;E66;Uszkodzony czujnik temperatury za nagrzewnicą pierwotną;0x04;-;53;I/O;0–0xFFFF;uint8_t
+3;Niskie;E67;Uszkodzony czujnik temperatury za nagrzewnicą wtórną;0x08;-;53;I/O;0–0xFFFF;uint8_t
+3;Niskie;E68;Przekroczenie temperatury pracy nagrzewnicy – wyłączono nagrzewnicę wstępną;0x10;-;53;I/O;0–0xFFFF;uint8_t
+3;Niskie;E69;Przekroczenie temperatury pracy nagrzewnicy – wymagane potwierdzenie;0x20;Serwis;53;I/O;0–0xFFFF;uint8_t
+3;Niskie;E70;Alarm błędu chłodnicy;0x40;-;53;I/O;0–0xFFFF;uint8_t
+3;Niskie;E71;Zbyt wiele załączeń alarmu chłodnicy;0x80;Serwis;53;I/O;0–0xFFFF;uint8_t

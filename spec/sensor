@@ -1,0 +1,82 @@
+Index BMS;Adres Modbus;Nazwa zmiennej;Opis;Rodzaj sygnału;Min;Max;Typ zmiennej;Uwagi
+59;59;Włączenie/wyłączenie centrali;Włączenie - 1, Wyłączenie - 0;I/O;0;1;uint8_t;User
+60;60;Włączenie/wyłączenie harmonogramu biegów;Włączenie - 1, Wyłączenie - 0;I/O;0;1;uint8_t;User
+61;61;Harmonogram biegowy - wybór dnia;Pon. - 0, Wt. - 1, Śr. - 2, Czw. - 3, Pt. - 4, Sob. - 5, Nd. - 6;I/O;0;6;uint8_t;User
+69;69;Tryb pracy centrali;Wył. - 0, Bieg1 - 1, Bieg2 - 2, Bieg3 - 3, Pauza - 5;I/O;0;5;uint8_t;User
+70;70;Prędkość nawiewu bieg 1;Dla standardu zakres to min/max wentylatora nawiewu Dla ciśnienia górny zakres to wartość parametru u7505 Dla przepływu górny zakres to wartość parametru u7649;I/O;0;7000;uint16_t;User
+71;71;Prędkość nawiewu bieg 2;Dla standardu zakres to min/max wentylatora nawiewu Dla ciśnienia górny zakres to wartość parametru u7505 Dla przepływu górny zakres to wartość parametru u7649;I/O;0;7000;uint16_t;User
+72;72;Prędkość nawiewu bieg 3;Dla standardu zakres to min/max wentylatora nawiewu Dla ciśnienia górny zakres to wartość parametru u7505 Dla przepływu górny zakres to wartość parametru u7649;I/O;0;7000;uint16_t;User
+74;74;Prędkość wywiewu bieg 1;Dla standardu zakres to min/max wentylatora nawiewu Dla ciśnienia górny zakres to wartość parametru u7505 Dla przepływu górny zakres to wartość parametru u7649;I/O;0;7000;uint16_t;User
+75;75;Prędkość wywiewu bieg 2;Dla standardu zakres to min/max wentylatora nawiewu Dla ciśnienia górny zakres to wartość parametru u7505 Dla przepływu górny zakres to wartość parametru u7649;I/O;0;7000;uint16_t;User
+76;76;Prędkość wywiewu bieg 3;Dla standardu zakres to min/max wentylatora nawiewu Dla ciśnienia górny zakres to wartość parametru u7505 Dla przepływu górny zakres to wartość parametru u7649;I/O;0;7000;uint16_t;User
+78;78;Włączenie/wyłączenie trybu auto;Włączenie - 1, Wyłączenie - 0;I/O;0;1;uint8_t;User
+82;82;Aktualna wartość CO₂;–;O;–;–;float;User
+84;84;Aktualna wartość RH;–;O;–;–;float;User
+85;85;Wybór trybu czasowego;Brak - 0, Wyjście - 1, Party - 2, Wietrzenie - 3;I/O;0;3;uint8_t;User
+90;90;Włączenie/wyłączenie trybu kominek;Włączenie - 1, Wyłączenie - 0;I/O;0;1;uint8_t;User
+92;92;Harmonogram temperaturowy ustawienia trybu;Harmonogram - 0 Tylko temperatura dnia - 1 Tylko temperatura nocy - 2;I/O;0;2;uint8_t;User
+93;93;Temperatura komfortu dnia;Stopnie Celsjusza;I/O;r599;r600;uint8_t;User
+94;94;Temperatura komfortu nocy;Stopnie Celsjusza;I/O;r599;r600;uint8_t;User
+102;102;Tryb sezonowy - lato/zima;Wartości odczytu/modyfikacji różne= (Odczyt: Wyłączony - 0 Tryb lato - 1 Tryb zima - 2 Tryb auto - 4 Tryb auto - trwa tryb lato - 5 Tryb auto - trwa tryb zima - 6 Tryb wentylacja - 8 Modyfikacja:= Wyłączony - 0 Tryb lato - 1 Tryb zima - 2 Tryb auto - 3 Tryb wentylacja - 4;I/O;0;4;uint8_t;User
+121;121;Ustawienia GWC;Zima - 0, Lato - 1, Auto - 2;I/O;0;2;uint8_t;User
+127;127;Włączenie/wyłączenie centrali alarmowej;Włączona - 1, Wyłączona - 0;I/O;0;1;uint8_t;User
+138;138;Czyszczenie wymiennika godzina startu;–;I/O;1;24;uint8_t;User
+139;139;Rozpoczęcie procedury wymiany filtrów;Włączona - 1, Wyłączona – 0 (Tylko jeśli instalator udostępnił opcję);I/O;0;1;uint8_t;User
+143;143;Reset czasu filtrów;Nawiew - 1, Wywiew – 2 (Tylko jeśli instalator udostępnił opcję);I/O;1;2;uint8_t;User
+144;144;Pozwolenie na pracę urządzeń dodatkowych;Jeżeli instalator włączył dane urządzenie to możemy je włączyć/wyłączyć poprzez odpowiednie zapalenie bitów: Chłodnica - 0x01 Agregat - 0x02 Nagrzewnica wtórna - 0x04 GWC - 0x08 Klimatyzacja kanałowa - 0x10;I/O;0;31;uint8_t;User
+200;200;Aktualny status centrali;Brak statusu - 0 Centrala wyłączona - 1 Centrala w postoju - 2 Zwykła praca - 3 Praca grzanie - 4 Praca chłodzenie - 5 Odwadnianie wymiennika - 6 Czyszczenie wymiennika - 7 Przewietrzanie centrala alarmowa - 8 Chłodzenie nagrzewnicy - 9 Test zabrudzenia filtrów - 10 Rozmrażanie - 12 Opóźnienie startu - 13 Odzysk ciepła - 14 Odzysk zimna - 15 Zatrzymanie serwisowe - 16;O;–;–;uint8_t;User
+201;201;Aktualna temperatura komfortu;–;O;–;–;uint8_t;User
+202;202;Temperatura zewnętrzna;–;O;–;–;float;User
+203;203;Aktualna temperatura wiodąca;–;O;–;–;float;User
+206;206;Temperatura czerpni;–;O;–;–;float;User
+207;207;Temperatura wyrzutni;–;O;–;–;float;User
+208;208;Temperatura nawiewu;–;O;–;–;float;User
+209;209;Temperatura wywiewu;–;O;–;–;float;User
+210;210;Temperatura dodatkowego czujnika;–;O;–;–;float;User
+211;211;Temperatura Simple Touch;–;O;–;–;float;User
+212;212;Temperatura Advanced Plus;–;O;–;–;float;User
+213;213;Temperatura za nagrzewnicą pierwotną;–;O;–;–;float;User
+214;214;Temperatura za nagrzewnicą wtórną;–;O;–;–;float;User
+215;215;Aktywność GWC;Włączone - 1, Wyłączone - 0;O;–;–;uint8_t;User
+216;216;Temperatura GWC;–;O;–;–;float;User
+217;217;GWC regeneracja;Włączone - 1, Wyłączone - 0;O;–;–;uint8_t;User
+218;218;Aktywność chłodnicy;Włączone - 1, Wyłączone - 0;O;–;–;uint8_t;User
+219;219;Chłodnica wysterowanie;–;O;–;–;uint8_t;User
+220;220;Chłodnica czas do końca blokady;–;O;–;–;uint8_t;User
+221;221;Liczba dni pracy urządzenia;–;O;–;–;uint16_t;User
+222;222;Liczba dni do przeglądu;–;O;–;–;uint16_t;User
+223;223;Liczba dni do blokady urządzenia;–;O;–;–;uint16_t;User
+225;225;Filtry nawiewu jest do wymiany;Tak - 1, OK - 0;O;–;–;uint8_t;User
+228;228;Filtry wywiewu jest do wymiany;Tak - 1, OK - 0;O;–;–;uint8_t;User
+230;230;Filtr nawiewu stopień zabrudzenia;%;O;–;–;float;User
+231;231;Filtr nawiewu liczba dni pracy;–;O;–;–;uint16_t;User
+232;232;Filtr wywiewu stopień zabrudzenia;%;O;–;–;float;User
+233;233;Filtr wywiewu liczba dni pracy;–;O;–;–;uint16_t;User
+234;234;Aktualne wysterowanie agregatu;%;O;–;–;float;User
+235;235;Alarm agregatu;Aktywny - 1, Wyłączony - 0;O;–;–;uint8_t;User
+236;236;Rozmrażanie agregatu;Aktywne - 1, Wyłączony - 0;O;–;–;uint8_t;User
+237;237;Typ nagrzewnicy wtórnej;Brak - 0, Elektryczna - 1, Wodna - 2;O;–;–;uint8_t;User
+238;238;Stan nagrzewnicy wtórnej;Aktywna - 1, Wyłączona - 0;O;–;–;uint8_t;User
+239;239;Aktualne wysterowanie nagrzewnicy wtórnej;%;O;–;–;float;User
+240;240;Czy przekroczono temp. pracy nagrzewnicy wtórnej;Tak - 1, Nie - 0;O;–;–;bool;User
+241;241;Typ nagrzewnicy wstępnej;Brak - 0, Elektryczna - 1, Wodna - 2;O;–;–;uint8_t;User
+242;242;Stan nagrzewnicy wstępnej;Aktywna - 1, Wyłączona - 0;O;–;–;uint8_t;User
+243;243;Aktualne wysterowanie nagrzewnicy wstępnej;%;O;–;–;float;User
+244;244;Czy przekroczono temp. pracy nagrzewnicy wstępnej;Tak - 1, Nie - 0;O;–;–;bool;User
+246;246;Wentylator nawiewu praca;Pracuje - 1, Wyłączony - 0;O;–;–;uint8_t;User
+247;247;Wentylator nawiewu wysterowanie aktualne;%;O;–;–;uint8_t;User
+248;248;Wentylator wywiewu praca;Pracuje - 1, Wyłączony - 0;O;–;–;uint8_t;User
+249;249;Wentylator wywiewu wysterowanie aktualne;%;O;–;–;uint8_t;User
+393;393;Czujnik wiodący regulacji;Czujnik nawiewu - 0 Czujnik wywiewu - 1 Panel T5 - 2 Panel Simple Touch - 3;I/O;0;3;uint8_t;Servicer
+419;419;Korekta nawiewu;–;I/O;-5;5;float;Servicer
+420;420;Korekta wywiewu;–;I/O;-5;5;float;Servicer
+421;421;Korekta czerpni;–;I/O;-5;5;float;Servicer
+422;422;Korekta wyrzutni;–;I/O;-5;5;float;Servicer
+423;423;Korekta GWC;–;I/O;-5;5;float;Servicer
+424;424;Korekta dodatkowego czujnika;–;I/O;-5;5;float;Servicer
+425;425;Korekta panelu SCP;–;I/O;-5;5;float;Servicer
+564;564;Obsługa GWC;Włączony - 1, Wyłączony - 0;I/O;0;1;uint8_t;Servicer
+625;625;Ciśnienie kanał nawiewu;Pa;O;–;–;float;Servicer
+626;626;Ciśnienie kanał wywiewu;Pa;O;–;–;float;Servicer
+627;627;Przepływ kanał nawiewu;m³/s;O;–;–;float;Servicer
+628;628;Przepływ kanał wywiewu;m³/s;O;–;–;float;Servicer
