@@ -33,6 +33,153 @@
   },
   "entity": {
     "sensor": {
+      "co2": {
+        "name": "Stężenie CO₂"
+      },
+      "relative_humidity": {
+        "name": "Wilgotność względna"
+      },
+      "unit_status": {
+        "name": "Stan centrali"
+      },
+      "comfort_temperature": {
+        "name": "Temperatura komfortowa"
+      },
+      "outdoor_temperature": {
+        "name": "Temperatura zewnętrzna"
+      },
+      "leading_temperature": {
+        "name": "Temperatura czujnika sterującego"
+      },
+      "intake_temperature": {
+        "name": "Temperatura powietrza nawiewanego do centrali"
+      },
+      "exhaust_temperature": {
+        "name": "Temperatura powietrza usuwanego z pomieszczeń"
+      },
+      "supply_temperature": {
+        "name": "Temperatura powietrza nawiewanego do pomieszczeń"
+      },
+      "extract_temperature": {
+        "name": "Temperatura powietrza wywiewanego z pomieszczeń"
+      },
+      "additional_temperature": {
+        "name": "Temperatura dodatkowego czujnika"
+      },
+      "simple_touch_temperature": {
+        "name": "Temperatura Simple Touch"
+      },
+      "advanced_plus_temperature": {
+        "name": "Temperatura Advanced Plus"
+      },
+      "primary_heater_temperature": {
+        "name": "Temperatura za nagrzewnicą wstępną"
+      },
+      "secondary_heater_temperature": {
+        "name": "Temperatura za nagrzewnicą wtórną"
+      },
+      "gwc_active": {
+        "name": "GWC aktywne"
+      },
+      "gwc_temperature": {
+        "name": "Temperatura GWC"
+      },
+      "gwc_regeneration": {
+        "name": "Regeneracja GWC"
+      },
+      "cooler_active": {
+        "name": "Chłodnica aktywna"
+      },
+      "cooler_output": {
+        "name": "Moc chłodnicy"
+      },
+      "cooler_lockout_time": {
+        "name": "Czas blokady chłodnicy"
+      },
+      "operating_days": {
+        "name": "Liczba dni pracy centrali"
+      },
+      "days_until_service": {
+        "name": "Dni do przeglądu"
+      },
+      "days_until_lockout": {
+        "name": "Dni do blokady centrali"
+      },
+      "supply_filter_replacement_required": {
+        "name": "Wymagana wymiana filtra nawiewnego"
+      },
+      "extract_filter_replacement_required": {
+        "name": "Wymagana wymiana filtra wywiewnego"
+      },
+      "supply_filter_dirt_level": {
+        "name": "Zabrudzenie filtra nawiewnego"
+      },
+      "supply_filter_operating_days": {
+        "name": "Dni pracy filtra nawiewnego"
+      },
+      "extract_filter_dirt_level": {
+        "name": "Zabrudzenie filtra wywiewnego"
+      },
+      "extract_filter_operating_days": {
+        "name": "Dni pracy filtra wywiewnego"
+      },
+      "compressor_output": {
+        "name": "Moc sprężarki"
+      },
+      "compressor_alarm": {
+        "name": "Alarm sprężarki"
+      },
+      "compressor_defrost": {
+        "name": "Odszranianie sprężarki"
+      },
+      "secondary_heater_type": {
+        "name": "Typ nagrzewnicy wtórnej"
+      },
+      "secondary_heater_active": {
+        "name": "Nagrzewnica wtórna aktywna"
+      },
+      "secondary_heater_output": {
+        "name": "Moc nagrzewnicy wtórnej"
+      },
+      "secondary_heater_temperature_limit_exceeded": {
+        "name": "Przekroczony limit temperatury nagrzewnicy wtórnej"
+      },
+      "primary_heater_type": {
+        "name": "Typ nagrzewnicy wstępnej"
+      },
+      "primary_heater_active": {
+        "name": "Nagrzewnica wstępna aktywna"
+      },
+      "primary_heater_output": {
+        "name": "Moc nagrzewnicy wstępnej"
+      },
+      "primary_heater_temperature_limit_exceeded": {
+        "name": "Przekroczony limit temperatury nagrzewnicy wstępnej"
+      },
+      "supply_fan_running": {
+        "name": "Wentylator nawiewny pracuje"
+      },
+      "supply_fan_output": {
+        "name": "Wydajność wentylatora nawiewnego"
+      },
+      "extract_fan_running": {
+        "name": "Wentylator wywiewny pracuje"
+      },
+      "extract_fan_output": {
+        "name": "Wydajność wentylatora wywiewnego"
+      },
+      "supply_duct_pressure": {
+        "name": "Ciśnienie w kanale nawiewnym"
+      },
+      "extract_duct_pressure": {
+        "name": "Ciśnienie w kanale wywiewnym"
+      },
+      "supply_airflow": {
+        "name": "Przepływ powietrza nawiewnego"
+      },
+      "extract_airflow": {
+        "name": "Przepływ powietrza wywiewnego"
+      },
       "comfort_temperature": {
         "name": "Temperatura komfortu"
       },
