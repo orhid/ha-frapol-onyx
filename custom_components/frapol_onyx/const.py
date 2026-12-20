@@ -19,6 +19,7 @@ PLATFORMS = [
     "select",
     "number",
     "button",
+    "binary_sensor",
 ]
 
 MANUFACTURER = "Frapol"

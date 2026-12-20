@@ -380,6 +380,115 @@ NUMBERS = (
 )
 
 
+@dataclass(frozen=True)
+class AlarmDefinition:
+    """Definition of a Frapol alarm bit."""
+
+    code: str
+    address: int
+    bit: int
+    description: str
+    acknowledgement: str
+
+    @property
+    def key(self) -> str:
+        return f"alarm_{self.code.lower()}"
+
+
+ALARM_REGISTERS = (49, 50, 51, 52, 53)
+
+ALARMS = (
+    # register 49
+    AlarmDefinition("E2", 49, 0x0004, "Supply pressure/flow sensor communication error", "None"),
+    AlarmDefinition("E3", 49, 0x0008, "Extract pressure/flow sensor communication error", "None"),
+    AlarmDefinition("E4", 49, 0x0010, "Supply temperature sensor damaged; unit stopped", "None"),
+    AlarmDefinition(
+        "E5", 49, 0x0020, "Temperature sensor after heat exchanger damaged; unit stopped", "None"
+    ),
+    AlarmDefinition("E6", 49, 0x0040, "Exhaust temperature sensor damaged; unit stopped", "None"),
+    AlarmDefinition(
+        "E7", 49, 0x0080, "Supply filter pressure/flow sensor communication error", "None"
+    ),
+    AlarmDefinition(
+        "E8", 49, 0x0100, "Extract filter pressure/flow sensor communication error", "None"
+    ),
+    AlarmDefinition("E9", 49, 0x0200, "Intake temperature sensor damaged; unit stopped", "None"),
+    AlarmDefinition("E10", 49, 0x0400, "Extract temperature sensor damaged; unit stopped", "None"),
+    AlarmDefinition("E11", 49, 0x0800, "Fire alarm system signal; unit stopped", "None"),
+    AlarmDefinition("E12", 49, 0x1000, "Rotary heat exchanger operation not confirmed", "Service"),
+    AlarmDefinition("E13", 49, 0x2000, "Ground heat exchanger temperature sensor damaged", "None"),
+    AlarmDefinition("E15", 49, 0x8000, "Supply air temperature too high; unit stopped", "None"),
+    # register 50
+    AlarmDefinition(
+        "E16",
+        50,
+        0x0001,
+        "Secondary electric heater overheated; thermostat triggered three times",
+        "Service",
+    ),
+    AlarmDefinition("E17", 50, 0x0002, "General service inspection required", "Service"),
+    AlarmDefinition("E18", 50, 0x0004, "Periodic service inspection approaching", "User"),
+    AlarmDefinition("E19", 50, 0x0008, "Unauthorised start; unit locked", "None"),
+    AlarmDefinition("E20", 50, 0x0010, "Primary electric heater overheated", "Service"),
+    AlarmDefinition(
+        "E21", 50, 0x0020, "Thermostat signal; possible primary heater overheating", "None"
+    ),
+    AlarmDefinition(
+        "E22", 50, 0x0040, "Thermostat signal; possible secondary heater overheating", "None"
+    ),
+    AlarmDefinition("E23", 50, 0x0080, "Supply air temperature too low; fan stopped", "None"),
+    AlarmDefinition("E24", 50, 0x0100, "Secondary water heater thermostat active; heating", "None"),
+    AlarmDefinition("E25", 50, 0x0200, "Primary water heater thermostat active; heating", "None"),
+    AlarmDefinition("E27", 50, 0x0800, "Installer settings error", "None"),
+    AlarmDefinition("E28", 50, 0x1000, "Heater thermostat triggered", "Service"),
+    AlarmDefinition(
+        "E29", 50, 0x2000, "Heater thermostat triggered three times; confirmation required", "None"
+    ),
+    AlarmDefinition("E30", 50, 0x4000, "Unit manufacturer settings error", "None"),
+    AlarmDefinition("E31", 50, 0x8000, "Leading temperature sensor damaged", "None"),
+    # register 51
+    AlarmDefinition("E34", 51, 0x0004, "Supply fan operation not confirmed", "User"),
+    AlarmDefinition("E35", 51, 0x0008, "Supply filter replacement approaching", "User"),
+    AlarmDefinition("E36", 51, 0x0010, "Extract filter replacement approaching", "User"),
+    AlarmDefinition("E37", 51, 0x0020, "Supply filter dirty; service required", "Service"),
+    AlarmDefinition("E38", 51, 0x0040, "Extract filter dirty; service required", "Service"),
+    AlarmDefinition("E41", 51, 0x0200, "Emergency mode; filters exhausted", "None"),
+    AlarmDefinition("E42", 51, 0x0400, "Filter replacement procedure", "None"),
+    AlarmDefinition("E43", 51, 0x0800, "Unauthorised Modbus parameter modification", "None"),
+    AlarmDefinition("E44", 51, 0x1000, "Extract fan operation not confirmed", "User"),
+    # register 52
+    AlarmDefinition("E53", 52, 0x0020, "Compressor alarm", "None"),
+    AlarmDefinition(
+        "E54", 52, 0x0040, "Supply fan operation not confirmed; service required", "Service"
+    ),
+    AlarmDefinition(
+        "E55", 52, 0x0080, "Extract fan operation not confirmed; service required", "Service"
+    ),
+    AlarmDefinition("E56", 52, 0x0100, "Compressor defrost alarm", "None"),
+    AlarmDefinition("E57", 52, 0x0200, "Humidity sensor error", "None"),
+    AlarmDefinition("E58", 52, 0x0400, "CO₂ sensor error", "None"),
+    AlarmDefinition("E59", 52, 0x0800, "Multiplexer communication error", "None"),
+    AlarmDefinition("E60", 52, 0x1000, "Constant airflow; pressure sensor error", "None"),
+    AlarmDefinition("E61", 52, 0x2000, "Humidity reading unavailable; panel disconnected", "None"),
+    AlarmDefinition(
+        "E62", 52, 0x4000, "Leading temperature reading unavailable; panel disconnected", "None"
+    ),
+    AlarmDefinition("E63", 52, 0x8000, "Auto mode; air quality sensor error", "None"),
+    # register 53
+    AlarmDefinition("E64", 53, 0x0001, "Smoke detector signal active", "None"),
+    AlarmDefinition("E65", 53, 0x0002, "Condensate pump failure", "None"),
+    AlarmDefinition("E66", 53, 0x0004, "Temperature sensor after primary heater damaged", "None"),
+    AlarmDefinition("E67", 53, 0x0008, "Temperature sensor after secondary heater damaged", "None"),
+    AlarmDefinition(
+        "E68", 53, 0x0010, "Heater operating temperature exceeded; primary heater disabled", "None"
+    ),
+    AlarmDefinition(
+        "E69", 53, 0x0020, "Heater operating temperature exceeded; confirmation required", "Service"
+    ),
+    AlarmDefinition("E70", 53, 0x0040, "Cooler error alarm", "None"),
+    AlarmDefinition("E71", 53, 0x0080, "Cooler alarm activated too many times", "Service"),
+)
+
 POWER_REGISTER = 59
 
 # Registers read to expose the current values of writable entities.
@@ -394,3 +503,5 @@ CONTROL_REGISTERS = tuple(
         }
     )
 )
+
+READ_REGISTERS = tuple(sorted(set(CONTROL_REGISTERS) | set(ALARM_REGISTERS)))

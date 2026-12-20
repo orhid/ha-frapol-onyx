@@ -1,10 +1,12 @@
 import pytest
 from homeassistant.helpers.update_coordinator import UpdateFailed
 from pymodbus.exceptions import ModbusException
+from unittest.mock import AsyncMock
 
 from custom_components.frapol_onyx.coordinator import FrapolCoordinator
 from custom_components.frapol_onyx.definitions import (
     CONTROL_REGISTERS,
+    READ_REGISTERS,
     POWER_REGISTER,
     SENSORS,
 )
@@ -119,10 +121,8 @@ async def test_all_defined_sensors_are_read(hass):
     assert "power" in data
 
     expected_reads = [
-        *(sensor.address for sensor in SENSORS),
-        POWER_REGISTER,
-        *CONTROL_REGISTERS,
-    ]
+        sensor.address for sensor in SENSORS
+    ] + [POWER_REGISTER] + list(READ_REGISTERS)
 
     assert hub.reads == expected_reads
 
@@ -142,15 +142,41 @@ async def test_all_defined_sensors_have_values(hass):
 
 
 @pytest.mark.asyncio
-async def test_missing_sensor_register_raises_update_failed(hass):
-    """Test that a missing sensor register causes an update failure."""
+async def test_missing_sensor_register_is_none(hass):
+    """Missing optional sensor registers should not fail the update."""
     values = make_register_values()
-    missing_address = SENSORS[0].address
-    del values[missing_address]
+    hub = MockHub(values)
+    hub.values.pop(625, None)
 
-    coordinator = make_coordinator(hass, MockHub(values))
+    coordinator = FrapolCoordinator(
+        hass=hass,
+        hub=hub,
+        scan_interval=30,
+        device_id="test_device",
+    )
 
-    with pytest.raises(UpdateFailed, match="Error communicating with Frapol Onyx"):
+    data = await coordinator._async_update_data()
+
+    assert data["supply_duct_pressure"] is None
+
+
+@pytest.mark.asyncio
+async def test_required_sensor_failure_raises_update_failed(hass):
+    """A failure reading a required sensor should fail the update."""
+    values = make_register_values()
+    hub = MockHub(values)
+    hub.async_read_register = AsyncMock(
+        side_effect=ModbusException("Connection failure")
+    )
+
+    coordinator = FrapolCoordinator(
+        hass=hass,
+        hub=hub,
+        scan_interval=30,
+        device_id="test_device",
+    )
+
+    with pytest.raises(UpdateFailed):
         await coordinator._async_update_data()
 
 
