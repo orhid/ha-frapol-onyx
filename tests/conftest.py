@@ -20,6 +20,7 @@ def mock_hub():
         flow_instance.async_close = AsyncMock()
         flow_instance.async_read_register = AsyncMock(return_value=215)
         flow_instance.async_write_register = AsyncMock()
+        flow_instance.async_write_register_bit = AsyncMock()
 
         # Hub used by Home Assistant when setting up the config entry
         setup_instance = setup_hub.return_value
@@ -27,6 +28,7 @@ def mock_hub():
         setup_instance.async_close = AsyncMock()
         setup_instance.async_read_register = AsyncMock(return_value=215)
         setup_instance.async_write_register = AsyncMock()
+        setup_instance.async_write_register_bit = AsyncMock()
 
         yield flow_instance
 

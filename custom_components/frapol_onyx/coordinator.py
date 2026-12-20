@@ -53,9 +53,16 @@ class FrapolCoordinator(DataUpdateCoordinator):
 
             registers = {}
             for address in CONTROL_REGISTERS:
-                registers[address] = await self.hub.async_read_register(address)
-
+                try:
+                    registers[address] = await self.hub.async_read_register(address)
+                except ModbusException as err:
+                    _LOGGER.warning(
+                        "Unable to read optional control register %s: %s",
+                        address,
+                        err,
+                    )
             data["registers"] = registers
+
             return data
 
         except (ModbusException, ConnectionError, OSError) as err:
