@@ -29,6 +29,7 @@ class FrapolSensor(FrapolEntity, SensorEntity):
         coordinator,
         definition,
     ) -> None:
+        self.definition = definition
         super().__init__(
             coordinator,
             definition.key,
@@ -45,6 +46,14 @@ class FrapolSensor(FrapolEntity, SensorEntity):
         )
 
     @property
-    def native_value(self):
-        """Return sensor value."""
-        return self.coordinator.data.get(self.entity_description.key)
+    def native_value(self) -> str | int | float | None:
+        """Return the current sensor value."""
+        value = self.coordinator.data.get(self.entity_description.key)
+
+        if value is None:
+            return None
+
+        if self.definition.value_map:
+            return dict(self.definition.value_map).get(value)
+
+        return value

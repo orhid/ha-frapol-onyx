@@ -26,6 +26,7 @@ class SensorDefinition:
     invalid_values: tuple[int, ...] = ()
     optional: bool = False
     category: EntityCategory | None = None
+    value_map: tuple[tuple[int, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -136,10 +137,13 @@ def _integer_sensor(
 
 
 def _status_sensor(
-    key: str, address: int, category: EntityCategory | None = None
+    key: str,
+    address: int,
+    category: EntityCategory | None = None,
+    value_map: tuple[tuple[int, str], ...] = (),
 ) -> SensorDefinition:
     """Create an unsigned status sensor."""
-    return SensorDefinition(key=key, address=address, category=category)
+    return SensorDefinition(key=key, address=address, category=category, value_map=value_map)
 
 
 @dataclass(frozen=True)
@@ -164,8 +168,6 @@ BINARY_SENSORS = (
     BinarySensorDefinition("primary_heater_temperature_limit_exceeded", 244),
     BinarySensorDefinition("supply_fan_running", 246),
     BinarySensorDefinition("extract_fan_running", 248),
-    BinarySensorDefinition("primary_heater_type", 241),
-    BinarySensorDefinition("secondary_heater_type", 237),
 )
 
 
@@ -208,10 +210,21 @@ SENSORS = (
     _integer_sensor("extract_filter_operating_days", 233, "d", category=EntityCategory.DIAGNOSTIC),
     # Compressor.
     _float_sensor("compressor_output", 234, "%"),
-    # Secondary heater.
-    _float_sensor("secondary_heater_output", 239, "%"),
-    # Primary heater.
+    # Primary and secondary heater.
+    _status_sensor(
+        "primary_heater_type",
+        241,
+        EntityCategory.DIAGNOSTIC,
+        ((0, "none"), (1, "electric"), (2, "water")),
+    ),
     _float_sensor("primary_heater_output", 243, "%"),
+    _status_sensor(
+        "secondary_heater_type",
+        237,
+        EntityCategory.DIAGNOSTIC,
+        ((0, "none"), (1, "electric"), (2, "water")),
+    ),
+    _float_sensor("secondary_heater_output", 239, "%"),
     # Fans.
     _integer_sensor("supply_fan_output", 247, "%", invalid_values=(255,)),
     _integer_sensor("extract_fan_output", 249, "%", invalid_values=(255,)),

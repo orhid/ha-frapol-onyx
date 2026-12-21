@@ -67,3 +67,19 @@ def test_power_switch_has_translations():
         translations = load_translation(language)
 
         assert translations["entity"]["switch"]["unit_power"]["name"]
+
+
+def test_status_sensor_values_have_translations():
+    """Ensure mapped sensor values have EN and PL translations."""
+    mapped_sensors = [sensor for sensor in SENSORS if sensor.value_map]
+
+    for language in ("en", "pl"):
+        entities = load_translation(language)["entity"]["sensor"]
+
+        for sensor in mapped_sensors:
+            translated_states = entities[sensor.key].get("state", {})
+            expected_states = {state for _, state in sensor.value_map}
+
+            assert set(translated_states) == expected_states, (
+                f"Incorrect {language} state translations for {sensor.key}"
+            )

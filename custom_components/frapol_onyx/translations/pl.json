@@ -134,6 +134,22 @@
       },
       "extract_airflow": {
         "name": "Przepływ powietrza wywiewnego"
+      },
+      "primary_heater_type": {
+        "name": "Typ nagrzewnicy wstępnej",
+        "state": {
+          "none": "Brak",
+          "electric": "Elektryczna",
+          "water": "Wodna"
+        }
+      },
+      "secondary_heater_type": {
+        "name": "Typ nagrzewnicy wtórnej",
+        "state": {
+          "none": "Brak",
+          "electric": "Elektryczna",
+          "water": "Wodna"
+        }
       }
     },
     "binary_sensor": {
@@ -163,12 +179,6 @@
       },
       "secondary_heater_temperature_limit_exceeded": {
         "name": "Przekroczony limit temperatury nagrzewnicy wtórnej"
-      },
-      "primary_heater_type": {
-        "name": "Typ nagrzewnicy wstępnej"
-      },
-      "secondary_heater_type": {
-        "name": "Typ nagrzewnicy wtórnej"
       },
       "primary_heater_active": {
         "name": "Nagrzewnica wstępna aktywna"

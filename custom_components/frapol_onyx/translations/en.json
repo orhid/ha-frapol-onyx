@@ -134,6 +134,22 @@
       },
       "extract_airflow": {
         "name": "Extract airflow"
+      },
+      "primary_heater_type": {
+        "name": "Primary heater type",
+        "state": {
+          "none": "None",
+          "electric": "Electric",
+          "water": "Water"
+        }
+      },
+      "secondary_heater_type": {
+        "name": "Secondary heater type",
+        "state": {
+          "none": "None",
+          "electric": "Electric",
+          "water": "Water"
+        }
       }
     },
     "binary_sensor": {
@@ -163,12 +179,6 @@
       },
       "secondary_heater_temperature_limit_exceeded": {
         "name": "Secondary heater temperature limit exceeded"
-      },
-      "primary_heater_type": {
-        "name": "Primary heater type"
-      },
-      "secondary_heater_type": {
-        "name": "Secondary heater type"
       },
       "primary_heater_active": {
         "name": "Primary heater active"
