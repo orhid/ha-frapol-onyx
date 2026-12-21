@@ -25,6 +25,8 @@ BINARY_SENSOR_CLASSES = {
     "primary_heater_temperature_limit_exceeded": BinarySensorDeviceClass.PROBLEM,
     "supply_fan_running": BinarySensorDeviceClass.RUNNING,
     "extract_fan_running": BinarySensorDeviceClass.RUNNING,
+    "primary_heater_type": BinarySensorDeviceClass.RUNNING,
+    "secondary_heater_type": BinarySensorDeviceClass.RUNNING,
 }
 
 

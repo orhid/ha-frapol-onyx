@@ -111,14 +111,8 @@
       "compressor_output": {
         "name": "Moc sprężarki"
       },
-      "secondary_heater_type": {
-        "name": "Typ nagrzewnicy wtórnej"
-      },
       "secondary_heater_output": {
         "name": "Moc nagrzewnicy wtórnej"
-      },
-      "primary_heater_type": {
-        "name": "Typ nagrzewnicy wstępnej"
       },
       "primary_heater_output": {
         "name": "Moc nagrzewnicy wstępnej"
@@ -169,6 +163,12 @@
       },
       "secondary_heater_temperature_limit_exceeded": {
         "name": "Przekroczony limit temperatury nagrzewnicy wtórnej"
+      },
+      "primary_heater_type": {
+        "name": "Typ nagrzewnicy wstępnej"
+      },
+      "secondary_heater_type": {
+        "name": "Typ nagrzewnicy wtórnej"
       },
       "primary_heater_active": {
         "name": "Nagrzewnica wstępna aktywna"

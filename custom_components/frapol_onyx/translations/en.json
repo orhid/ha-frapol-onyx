@@ -111,14 +111,8 @@
       "compressor_output": {
         "name": "Compressor output"
       },
-      "secondary_heater_type": {
-        "name": "Secondary heater type"
-      },
       "secondary_heater_output": {
         "name": "Secondary heater output"
-      },
-      "primary_heater_type": {
-        "name": "Primary heater type"
       },
       "primary_heater_output": {
         "name": "Primary heater output"
@@ -169,6 +163,12 @@
       },
       "secondary_heater_temperature_limit_exceeded": {
         "name": "Secondary heater temperature limit exceeded"
+      },
+      "primary_heater_type": {
+        "name": "Primary heater type"
+      },
+      "secondary_heater_type": {
+        "name": "Secondary heater type"
       },
       "primary_heater_active": {
         "name": "Primary heater active"

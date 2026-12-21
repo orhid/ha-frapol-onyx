@@ -4,7 +4,10 @@ from homeassistant.components.sensor import (
     SensorDeviceClass,
     SensorStateClass,
 )
-from homeassistant.const import UnitOfTemperature
+from homeassistant.const import (
+    EntityCategory,
+    UnitOfTemperature,
+)
 
 
 @dataclass(frozen=True)
@@ -22,6 +25,7 @@ class SensorDefinition:
     unit: str | None = None
     invalid_values: tuple[int, ...] = ()
     optional: bool = False
+    category: EntityCategory | None = None
 
 
 @dataclass(frozen=True)
@@ -73,7 +77,9 @@ class NumberDefinition:
 # ---------------------------------------------------------------------------
 
 
-def _temperature(key: str, address: int) -> SensorDefinition:
+def _temperature(
+    key: str, address: int, category: EntityCategory | None = None
+) -> SensorDefinition:
     """Create a temperature sensor definition."""
     return SensorDefinition(
         key=key,
@@ -85,6 +91,7 @@ def _temperature(key: str, address: int) -> SensorDefinition:
         state_class=SensorStateClass.MEASUREMENT,
         unit=UnitOfTemperature.CELSIUS,
         invalid_values=(32767,),
+        category=category,
     )
 
 
@@ -94,6 +101,7 @@ def _float_sensor(
     unit: str | None = None,
     *,
     optional: bool = False,
+    category: EntityCategory | None = None,
 ) -> SensorDefinition:
     """Create a provisional signed, scaled sensor definition."""
     return SensorDefinition(
@@ -105,6 +113,7 @@ def _float_sensor(
         state_class=SensorStateClass.MEASUREMENT,
         unit=unit,
         optional=optional,
+        invalid_values=(32767,),
     )
 
 
@@ -112,6 +121,8 @@ def _integer_sensor(
     key: str,
     address: int,
     unit: str | None = None,
+    invalid_values: tuple[int, ...] = (65535,),
+    category: EntityCategory | None = None,
 ) -> SensorDefinition:
     """Create an unsigned integer sensor definition."""
     return SensorDefinition(
@@ -119,12 +130,15 @@ def _integer_sensor(
         address=address,
         state_class=SensorStateClass.MEASUREMENT,
         unit=unit,
+        category=category,
     )
 
 
-def _status_sensor(key: str, address: int) -> SensorDefinition:
+def _status_sensor(
+    key: str, address: int, category: EntityCategory | None = None
+) -> SensorDefinition:
     """Create an unsigned status sensor."""
-    return SensorDefinition(key=key, address=address)
+    return SensorDefinition(key=key, address=address, category=category)
 
 
 @dataclass(frozen=True)
@@ -149,6 +163,8 @@ BINARY_SENSORS = (
     BinarySensorDefinition("primary_heater_temperature_limit_exceeded", 244),
     BinarySensorDefinition("supply_fan_running", 246),
     BinarySensorDefinition("extract_fan_running", 248),
+    BinarySensorDefinition("primary_heater_type", 241),
+    BinarySensorDefinition("secondary_heater_type", 237),
 )
 
 
@@ -158,8 +174,8 @@ SENSORS = (
     _float_sensor("co2", 82, "ppm"),
     _float_sensor("relative_humidity", 84, "%"),
     # Unit status and temperatures.
-    _status_sensor("unit_status", 200),
-    _integer_sensor("comfort_temperature", 201, UnitOfTemperature.CELSIUS),
+    _status_sensor("unit_status", 200, EntityCategory.DIAGNOSTIC),
+    _integer_sensor("comfort_temperature", 201, UnitOfTemperature.CELSIUS, (255,)),
     _temperature("outdoor_temperature", 202),
     _temperature("leading_temperature", 203),
     _temperature("intake_temperature", 206),
@@ -174,28 +190,26 @@ SENSORS = (
     # Ground heat exchanger.
     _temperature("gwc_temperature", 216),
     # Cooler.
-    _integer_sensor("cooler_output", 219, "%"),
-    _integer_sensor("cooler_lockout_time", 220),
+    _integer_sensor("cooler_output", 219, "%", (255,)),
+    _integer_sensor("cooler_lockout_time", 220, (255,), EntityCategory.DIAGNOSTIC),
     # Unit runtime and service.
-    _integer_sensor("operating_days", 221, "d"),
-    _integer_sensor("days_until_service", 222, "d"),
-    _integer_sensor("days_until_lockout", 223, "d"),
+    _integer_sensor("operating_days", 221, "d", EntityCategory.DIAGNOSTIC),
+    _integer_sensor("days_until_service", 222, "d", EntityCategory.DIAGNOSTIC),
+    _integer_sensor("days_until_lockout", 223, "d", EntityCategory.DIAGNOSTIC),
     # Filters.
     _float_sensor("supply_filter_dirt_level", 230, "%"),
-    _integer_sensor("supply_filter_operating_days", 231, "d"),
+    _integer_sensor("supply_filter_operating_days", 231, "d", EntityCategory.DIAGNOSTIC),
     _float_sensor("extract_filter_dirt_level", 232, "%"),
-    _integer_sensor("extract_filter_operating_days", 233, "d"),
+    _integer_sensor("extract_filter_operating_days", 233, "d", EntityCategory.DIAGNOSTIC),
     # Compressor.
     _float_sensor("compressor_output", 234, "%"),
     # Secondary heater.
-    _status_sensor("secondary_heater_type", 237),
     _float_sensor("secondary_heater_output", 239, "%"),
     # Primary heater.
-    _status_sensor("primary_heater_type", 241),
     _float_sensor("primary_heater_output", 243, "%"),
     # Fans.
-    _integer_sensor("supply_fan_output", 247, "%"),
-    _integer_sensor("extract_fan_output", 249, "%"),
+    _integer_sensor("supply_fan_output", 247, "%", (255,)),
+    _integer_sensor("extract_fan_output", 249, "%", (255,)),
     # Duct pressure and airflow.
     _float_sensor("supply_duct_pressure", 625, "Pa", optional=True),
     _float_sensor("extract_duct_pressure", 626, "Pa", optional=True),

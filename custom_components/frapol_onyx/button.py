@@ -40,6 +40,7 @@ class FrapolFilterResetButton(FrapolEntity, ButtonEntity):
         super().__init__(coordinator, key)
         self._value = value
         self._attr_translation_key = key
+        self._attr_entity_category = EntityCategory.CONFIG
 
     async def async_press(self) -> None:
         """Trigger the filter-runtime reset."""
@@ -53,7 +54,7 @@ class FrapolAlarmResetButton(FrapolEntity, ButtonEntity):
     def __init__(self, coordinator):
         super().__init__(coordinator, "reset_all_alarms")
         self._attr_name = "Reset all alarms"
-        self._attr_entity_category = EntityCategory.DIAGNOSTIC
+        self._attr_entity_category = EntityCategory.CONFIG
         self._attr_icon = "mdi:alert-remove"
 
     async def async_press(self) -> None:

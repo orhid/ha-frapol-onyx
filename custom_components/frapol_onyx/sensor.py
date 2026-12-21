@@ -41,6 +41,7 @@ class FrapolSensor(FrapolEntity, SensorEntity):
             state_class=definition.state_class,
             native_unit_of_measurement=definition.unit,
             suggested_display_precision=definition.precision,
+            entity_category=definition.category,
         )
 
     @property
