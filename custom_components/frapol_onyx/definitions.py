@@ -130,6 +130,7 @@ def _integer_sensor(
         address=address,
         state_class=SensorStateClass.MEASUREMENT,
         unit=unit,
+        invalid_values=invalid_values,
         category=category,
     )
 
@@ -190,17 +191,19 @@ SENSORS = (
     # Ground heat exchanger.
     _temperature("gwc_temperature", 216),
     # Cooler.
-    _integer_sensor("cooler_output", 219, "%", (255,)),
-    _integer_sensor("cooler_lockout_time", 220, (255,), EntityCategory.DIAGNOSTIC),
+    _integer_sensor("cooler_output", 219, "%", invalid_values=(255,)),
+    _integer_sensor(
+        "cooler_lockout_time", 220, invalid_values=(255,), category=EntityCategory.DIAGNOSTIC
+    ),
     # Unit runtime and service.
-    _integer_sensor("operating_days", 221, "d", EntityCategory.DIAGNOSTIC),
-    _integer_sensor("days_until_service", 222, "d", EntityCategory.DIAGNOSTIC),
-    _integer_sensor("days_until_lockout", 223, "d", EntityCategory.DIAGNOSTIC),
+    _integer_sensor("operating_days", 221, "d", category=EntityCategory.DIAGNOSTIC),
+    _integer_sensor("days_until_service", 222, "d", category=EntityCategory.DIAGNOSTIC),
+    _integer_sensor("days_until_lockout", 223, "d", category=EntityCategory.DIAGNOSTIC),
     # Filters.
     _float_sensor("supply_filter_dirt_level", 230, "%"),
-    _integer_sensor("supply_filter_operating_days", 231, "d", EntityCategory.DIAGNOSTIC),
+    _integer_sensor("supply_filter_operating_days", 231, "d", category=EntityCategory.DIAGNOSTIC),
     _float_sensor("extract_filter_dirt_level", 232, "%"),
-    _integer_sensor("extract_filter_operating_days", 233, "d", EntityCategory.DIAGNOSTIC),
+    _integer_sensor("extract_filter_operating_days", 233, "d", category=EntityCategory.DIAGNOSTIC),
     # Compressor.
     _float_sensor("compressor_output", 234, "%"),
     # Secondary heater.
@@ -208,8 +211,8 @@ SENSORS = (
     # Primary heater.
     _float_sensor("primary_heater_output", 243, "%"),
     # Fans.
-    _integer_sensor("supply_fan_output", 247, "%", (255,)),
-    _integer_sensor("extract_fan_output", 249, "%", (255,)),
+    _integer_sensor("supply_fan_output", 247, "%", invalid_values=(255,)),
+    _integer_sensor("extract_fan_output", 249, "%", invalid_values=(255,)),
     # Duct pressure and airflow.
     _float_sensor("supply_duct_pressure", 625, "Pa", optional=True),
     _float_sensor("extract_duct_pressure", 626, "Pa", optional=True),
