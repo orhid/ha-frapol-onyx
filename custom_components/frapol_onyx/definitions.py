@@ -198,7 +198,9 @@ SENSORS = (
     # Unit runtime and service.
     _integer_sensor("operating_days", 221, "d", category=EntityCategory.DIAGNOSTIC),
     _integer_sensor("days_until_service", 222, "d", category=EntityCategory.DIAGNOSTIC),
-    _integer_sensor("days_until_lockout", 223, "d", category=EntityCategory.DIAGNOSTIC),
+    _integer_sensor(
+        "days_until_lockout", 223, "d", invalid_values=(255,), category=EntityCategory.DIAGNOSTIC
+    ),
     # Filters.
     _float_sensor("supply_filter_dirt_level", 230, "%"),
     _integer_sensor("supply_filter_operating_days", 231, "d", category=EntityCategory.DIAGNOSTIC),
