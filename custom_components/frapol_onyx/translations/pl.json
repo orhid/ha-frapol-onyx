@@ -43,7 +43,7 @@
         "name": "Stan centrali"
       },
       "comfort_temperature": {
-        "name": "Temperatura komfortowa"
+        "name": "Temperatura komfortu"
       },
       "outdoor_temperature": {
         "name": "Temperatura zewnętrzna"
@@ -305,7 +305,7 @@
         "state": {
           "none": "Brak",
           "away": "Nieobecność",
-          "party": "Impreza",
+          "party": "Potańcówka",
           "ventilation": "Wietrzenie"
         }
       },
