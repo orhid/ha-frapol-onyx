@@ -80,7 +80,7 @@ class FrapolAlarmBinarySensor(FrapolEntity, BinarySensorEntity):
             device_class=BinarySensorDeviceClass.PROBLEM,
             entity_category=EntityCategory.DIAGNOSTIC,
         )
-        self._attr_name = f"{alarm.code} - {alarm.description}"
+        self._attr_translation_key = alarm.key
         self._attr_extra_state_attributes = {
             "alarm_code": alarm.code,
             "modbus_register": alarm.address,

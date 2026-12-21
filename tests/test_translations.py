@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from custom_components.frapol_onyx.definitions import (
+    ALARMS,
     BINARY_SENSORS,
     SELECTS,
     SENSORS,
@@ -33,7 +34,7 @@ def test_all_sensors_have_translations():
 
 def test_all_binary_sensors_have_translations():
     """Ensure every binary sensor has EN and PL names."""
-    expected_keys = {sensor.key for sensor in BINARY_SENSORS}
+    expected_keys = {sensor.key for sensor in BINARY_SENSORS} | {alarm.key for alarm in ALARMS}
 
     for language in ("en", "pl"):
         entities = load_translation(language)["entity"]["binary_sensor"]
