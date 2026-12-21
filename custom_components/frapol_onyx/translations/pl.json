@@ -304,9 +304,9 @@
         "name": "Tryb pracy",
         "state": {
           "off": "Wyłączony",
-          "speed_1": "Prędkość 1",
-          "speed_2": "Prędkość 2",
-          "speed_3": "Prędkość 3",
+          "speed_1": "Bieg 1",
+          "speed_2": "Bieg 2",
+          "speed_3": "Bieg 3",
           "pause": "Pauza"
         }
       },

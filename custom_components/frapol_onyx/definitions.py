@@ -101,6 +101,9 @@ def _float_sensor(
     address: int,
     unit: str | None = None,
     *,
+    scale: float = 1.0,
+    offset: float = 0.0,
+    precision: int = 0,
     optional: bool = False,
     category: EntityCategory | None = None,
 ) -> SensorDefinition:
@@ -109,8 +112,9 @@ def _float_sensor(
         key=key,
         address=address,
         signed=True,
-        scale=0.1,
-        precision=1,
+        scale=scale,
+        offset=offset,
+        precision=precision,
         state_class=SensorStateClass.MEASUREMENT,
         unit=unit,
         optional=optional,
@@ -174,8 +178,8 @@ BINARY_SENSORS = (
 SENSORS = (
     # Air quality.
     # Encoding is provisional pending raw-register verification.
-    _float_sensor("co2", 82, "ppm"),
-    _float_sensor("relative_humidity", 84, "%"),
+    _float_sensor("co2", 82, "ppm", scale=1, precision=0),
+    _float_sensor("relative_humidity", 84, "%", scale=1, precision=0),
     # Unit status and temperatures.
     _status_sensor("unit_status", 200, EntityCategory.DIAGNOSTIC),
     _integer_sensor("comfort_temperature", 201, UnitOfTemperature.CELSIUS, (255,)),
